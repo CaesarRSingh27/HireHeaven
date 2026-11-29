@@ -21,7 +21,9 @@ interface Plan {
   features: string[];
 }
 export default function SubscriptionPage() {
-  const loaded = useRazorpay();
+  const { status: checkoutStatus, load: loadCheckout } = useRazorpay();
+  const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ?? "";
+  const testModeConfigured = razorpayKey.startsWith("rzp_test_");
   const { user, loading, setUser } = useAppData();
   const [plans, setPlans] = useState<Plan[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -46,17 +48,22 @@ export default function SubscriptionPage() {
         .catch((error) => setError(errorMessage(error)));
   }, [user?.role]);
   async function purchase(plan: Plan) {
-    if (!user || !loaded) return;
+    if (!user) return;
+    if (!testModeConfigured) {
+      toast.error("Razorpay test mode is not configured for this site.");
+      return;
+    }
     setBusy(plan.id);
     try {
+      const Razorpay = await loadCheckout();
       const headers = { Authorization: `Bearer ${Cookies.get("token")}` };
       const { data } = await axios.post(
         `${payment_service}/api/payment/checkout`,
         { plan: plan.id, job_id: Number(job) },
         { headers },
       );
-      const checkout = new window.Razorpay({
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ?? "",
+      const checkout = new Razorpay({
+        key: razorpayKey,
         amount: data.order.amount,
         currency: data.order.currency,
         order_id: data.order.id,
@@ -109,6 +116,20 @@ export default function SubscriptionPage() {
         <Link href="/workspace">Open your workspace →</Link>
       </MotionReveal>
       {error && <p role="alert">{error}</p>}
+      {user && !testModeConfigured && (
+        <p className="workspace-plan-status" role="alert">
+          Checkout is unavailable because this site is not configured with a
+          Razorpay test key.
+        </p>
+      )}
+      {user && testModeConfigured && checkoutStatus === "error" && (
+        <div className="workspace-plan-status" role="alert">
+          Secure checkout did not load. Check your connection, then try again.
+          <button type="button" onClick={() => void loadCheckout().catch(() => {})}>
+            Retry checkout loading
+          </button>
+        </div>
+      )}
       <div className="workspace-pricing">
         <MotionCard as="section" className="workspace-card" delay={0}>
           <span className="workspace-kicker">For everyone starting out</span>
@@ -168,7 +189,7 @@ export default function SubscriptionPage() {
                 disabled={
                   loading ||
                   !!busy ||
-                  !loaded ||
+                  !testModeConfigured ||
                   user?.role !== plan.role ||
                   (plan.id === "featured" && !job)
                 }
