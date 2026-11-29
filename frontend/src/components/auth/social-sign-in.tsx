@@ -56,7 +56,17 @@ function ClerkSocialSignIn({ role }: { role?: "jobseeker" | "recruiter" }) {
         redirectCallbackUrl: `${window.location.origin}/auth/clerk-callback`,
       });
       if (error) throw error;
-    } catch {
+    } catch (error) {
+      const clerkError = error as {
+        code?: string;
+        status?: number;
+        errors?: Array<{ code?: string }>;
+      };
+      console.error("Clerk social sign-in could not start", {
+        provider,
+        code: clerkError.errors?.[0]?.code ?? clerkError.code,
+        status: clerkError.status,
+      });
       setBusyProvider(null);
       toast.error(
         `${clerkProviders.find((option) => option.id === provider)?.label} sign-in could not be started. Please try again.`
