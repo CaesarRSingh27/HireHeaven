@@ -6,7 +6,7 @@ Built with Next.js 16, React 19, Tailwind CSS 4, five Node/Express TypeScript se
 
 ## Live demo
 
-The temporary Azure demo is available at [hireheaven-demo-26329.centralindia.cloudapp.azure.com](https://hireheaven-demo-26329.centralindia.cloudapp.azure.com/). It runs in Central India with a separate demo database and Razorpay test mode. The VM is scheduled to deallocate on December 14, 2026 at 6:56 PM IST. Deployment credentials are kept outside this repository.
+The temporary Azure demo is available at [hireheaven.centralindia.cloudapp.azure.com](https://hireheaven.centralindia.cloudapp.azure.com/). It runs in Central India with a separate demo database and Razorpay test mode. The VM is scheduled to deallocate on December 14, 2026 at 6:56 PM IST. Deployment credentials are kept outside this repository.
 
 ## Career and hiring tools
 
