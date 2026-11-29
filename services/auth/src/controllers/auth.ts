@@ -16,8 +16,12 @@ import {
   PASSWORD_RULE_MESSAGE,
 } from "../utils/validate.js";
 
+const normalizeEmail = (value: unknown) =>
+  typeof value === "string" ? value.trim().toLowerCase() : "";
+
 export const registerUser = TryCatch(async (req, res, next) => {
-  const { name, email, password, phoneNumber, role, bio } = req.body;
+  const { name, password, phoneNumber, role, bio } = req.body;
+  const email = normalizeEmail(req.body.email);
 
   if (!name || !email || !password || !phoneNumber || !role) {
     throw new ErrorHandler(400, "Please fill all details");
@@ -40,7 +44,7 @@ export const registerUser = TryCatch(async (req, res, next) => {
   }
 
   const existingUsers =
-    await sql`SELECT user_id FROM users WHERE email = ${email}`;
+    await sql`SELECT user_id FROM users WHERE LOWER(email) = ${email}`;
 
   if (existingUsers.length > 0) {
     throw new ErrorHandler(409, "User with this email already exists");
@@ -100,7 +104,8 @@ export const registerUser = TryCatch(async (req, res, next) => {
 });
 
 export const loginUser = TryCatch(async (req, res, next) => {
-  const { email, password } = req.body;
+  const { password } = req.body;
+  const email = normalizeEmail(req.body.email);
 
   if (!email || !password) {
     throw new ErrorHandler(400, "Please fill all details");
@@ -111,7 +116,7 @@ export const loginUser = TryCatch(async (req, res, next) => {
   CASE WHEN u.resume IS NOT NULL THEN '/api/user/resume' END AS resume,
   u.profile_pic, u.subscription, u.is_suspended, ARRAY_AGG(s.name) FILTER (WHERE s.name IS NOT NULL) as skills FROM users u LEFT JOIN user_skills us ON u.user_id = us.user_id
   LEFT JOIN skills s ON us.skill_id = s.skill_id
-  WHERE u.email = ${email} GROUP BY u.user_id;
+  WHERE LOWER(u.email) = ${email} GROUP BY u.user_id;
   `;
 
   if (user.length === 0) {
@@ -153,14 +158,14 @@ export const loginUser = TryCatch(async (req, res, next) => {
 });
 
 export const forgotPassword = TryCatch(async (req, res, next) => {
-  const { email } = req.body;
+  const email = normalizeEmail(req.body.email);
 
   if (!email) {
     throw new ErrorHandler(400, "email is required");
   }
 
   const users =
-    await sql`SELECT user_id, email FROM users WHERE email = ${email}`;
+    await sql`SELECT user_id, email FROM users WHERE LOWER(email) = ${email}`;
 
   if (users.length === 0) {
     return res.json({
@@ -180,12 +185,12 @@ export const forgotPassword = TryCatch(async (req, res, next) => {
 
   const resetLink = `${process.env.Frontend_Url}/reset/${resetToken}`;
 
-  await redisClient.set(`forgot:${email}`, resetToken, {
+  await redisClient.set(`forgot:${user.email}`, resetToken, {
     EX: 900,
   });
 
   const message = {
-    to: email,
+    to: user.email,
     subject: "RESET Your Password - hireheaven",
     html: forgotPasswordTemplate(resetLink),
   };
@@ -231,7 +236,7 @@ export const resetPassword = TryCatch(async (req, res, next) => {
     throw new ErrorHandler(400, "token has been expired");
   }
 
-  const users = await sql`SELECT user_id FROM users WHERE email = ${email}`;
+  const users = await sql`SELECT user_id FROM users WHERE LOWER(email) = ${normalizeEmail(email)}`;
 
   if (users.length === 0) {
     throw new ErrorHandler(404, "User not found");
