@@ -4,6 +4,10 @@ HireHeaven brings job discovery, candidate profiles, recruiter tools, resume fee
 
 Built with Next.js 16, React 19, Tailwind CSS 4, five Node/Express TypeScript services, Postgres (Neon), Redis, Kafka, and an nginx gateway.
 
+## Live demo
+
+The temporary Azure demo is available at [hireheaven-demo-26329.centralindia.cloudapp.azure.com](https://hireheaven-demo-26329.centralindia.cloudapp.azure.com/). It runs in Central India with a separate demo database and Razorpay test mode. The VM is scheduled to deallocate on December 14, 2026 at 6:56 PM IST. Deployment credentials are kept outside this repository.
+
 ## Career and hiring tools
 
 The [career workspace guide](docs/career-workspace.md) covers the candidate workspace, application timelines, email job digests, interview scheduling, live Reze context, saved jobs, resume-to-job comparisons, interview practice, public portfolios, recruiter pipelines, sponsored listings, and college placement drives.
