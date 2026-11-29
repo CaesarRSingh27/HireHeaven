@@ -1,7 +1,7 @@
 "use client";
 
 import { auth_service } from "@/context/AppContext";
-import { useSignIn } from "@clerk/nextjs";
+import { useAuth, useSignIn } from "@clerk/nextjs";
 import { Github } from "lucide-react";
 import axios from "axios";
 import { useEffect, useState } from "react";
@@ -38,7 +38,14 @@ export default function SocialSignIn({
 
 function ClerkSocialSignIn({ role }: { role?: "jobseeker" | "recruiter" }) {
   const { signIn } = useSignIn();
+  const { isLoaded: authLoaded, isSignedIn } = useAuth();
   const [busyProvider, setBusyProvider] = useState<Provider | null>(null);
+
+  useEffect(() => {
+    if (authLoaded && isSignedIn) {
+      window.location.replace("/auth/clerk-complete");
+    }
+  }, [authLoaded, isSignedIn]);
 
   async function begin(provider: Provider) {
     if (!signIn || busyProvider) return;
@@ -63,9 +70,13 @@ function ClerkSocialSignIn({ role }: { role?: "jobseeker" | "recruiter" }) {
         errors?: Array<{ code?: string }>;
       };
       const errorCode = clerkError.errors?.[0]?.code ?? clerkError.code ?? "unknown";
+      if (errorCode === "session_exists") {
+        window.location.replace("/auth/clerk-complete");
+        return;
+      }
       setBusyProvider(null);
       toast.error(
-        `${clerkProviders.find((option) => option.id === provider)?.label} sign-in could not be started${errorCode === "unknown" ? "" : ` (${errorCode})`}. Please try again.`
+        `${clerkProviders.find((option) => option.id === provider)?.label} sign-in could not be started. Please try again.`
       );
     }
   }
