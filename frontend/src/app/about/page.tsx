@@ -38,7 +38,7 @@ const About = () => (
     <section className="about-hero">
       <div className="about-hero-copy">
         <span className="about-eyebrow"><Sparkles size={15} /> A Better Way To Connect</span>
-        <h1>Good Work Starts With A Great Connection.</h1>
+        <h1>Good Work Starts With A Great <em className="page-title-highlight">Connection.</em></h1>
         <p>
           HireHeaven brings people and teams together with a clearer, friendlier way to find
           meaningful work and discover the talent behind it.

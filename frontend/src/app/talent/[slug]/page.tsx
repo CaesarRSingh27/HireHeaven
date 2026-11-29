@@ -2,6 +2,7 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
+import AccentTitle from "@/components/accent-title";
 import { workspaceApi, errorMessage, type Portfolio } from "@/lib/workspace";
 
 export default function TalentPage({
@@ -23,7 +24,7 @@ export default function TalentPage({
     return (
       <main className="workspace-page">
         <section className="workspace-card">
-          <h1>Portfolio unavailable.</h1>
+          <h1>Portfolio <em className="page-title-highlight">unavailable.</em></h1>
           <p>{error}</p>
           <Link href="/jobs">Explore jobs →</Link>
         </section>
@@ -41,7 +42,7 @@ export default function TalentPage({
     >
       <header className="workspace-heading">
         <span className="workspace-kicker">A HireHeaven portfolio</span>
-        <h1>{profile.name}</h1>
+        <h1><AccentTitle text={profile.name} /></h1>
         <p className="talent-headline">{profile.headline}</p>
         {profile.github && (
           <a href={profile.github} target="_blank" rel="noreferrer">

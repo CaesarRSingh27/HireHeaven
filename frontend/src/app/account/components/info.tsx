@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import AccentTitle from "@/components/accent-title";
 import { Card } from "@/components/ui/card";
 import {
   Dialog,
@@ -194,7 +195,7 @@ const Info: React.FC<AccontProps> = ({ user, isYourAccount }) => {
           <div className="flex items-start justify-between flex-wrap gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-3">
-                <h1 className="text-3xl font-bold">{user.name}</h1>
+                <h1 className="text-3xl font-bold"><AccentTitle text={user.name} /></h1>
                 {/* Edit button */}
                 {isYourAccount && (
                   <Button

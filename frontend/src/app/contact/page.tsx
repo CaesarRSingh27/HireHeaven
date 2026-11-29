@@ -27,7 +27,7 @@ export default function ContactPage() {
     <main className="contact-page">
       <section className="contact-heading">
         <span className="about-eyebrow"><Sparkles size={15} /> We’re Here To Help</span>
-        <h1>Let’s Start A Conversation.</h1>
+        <h1>Let’s Start A <em className="page-title-highlight">Conversation.</em></h1>
         <p>Questions about your next move, your team, or HireHeaven? Send us a note and we’ll be glad to hear from you.</p>
         <span className="contact-heading-rule" aria-hidden="true" />
       </section>
@@ -36,7 +36,7 @@ export default function ContactPage() {
         <aside className="contact-details-card">
           <div className="contact-card-heading">
             <span className="contact-icon contact-icon-peach"><MessageCircle size={20} /></span>
-            <div><span className="contact-kicker">Get In Touch</span><h2>We’d Love To Hear From You</h2></div>
+            <div><span className="contact-kicker">Get In Touch</span><h2>We’d Love To Hear <em className="page-title-highlight">From You</em></h2></div>
           </div>
           <p className="contact-intro">Reach out whenever you need a hand. We’ll help point you in the right direction.</p>
 
@@ -75,7 +75,7 @@ export default function ContactPage() {
 
         <form className="contact-form-card" onSubmit={handleSubmit}>
           <span className="contact-kicker">Send A Message</span>
-          <h2>How Can We Help?</h2>
+          <h2>How Can We <em className="page-title-highlight">Help?</em></h2>
           <p>Share a little about what you’re looking for and we’ll get back to you.</p>
           <label htmlFor="contact-name">Your Name</label>
           <input id="contact-name" name="name" type="text" placeholder="e.g. Alex Morgan" autoComplete="name" required />

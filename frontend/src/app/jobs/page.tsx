@@ -97,7 +97,7 @@ const JobsPage = () => {
           <div className="flex items-center justify-between flex-wrap gap-4 mb-4">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold mb-2">
-                Explore <span className="text-primary">opportunities</span>
+                Explore <em className="page-title-highlight">opportunities</em>
               </h1>
               <p className="text-base text-muted-foreground">
                 {jobs.length} {jobs.length === 1 ? "open role" : "open roles"} to explore

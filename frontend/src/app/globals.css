@@ -2390,6 +2390,7 @@ label,
 .profile-checklist li > span { color: var(--primary); font-weight: 800; }
 .profile-checklist a.is-complete { opacity: .65; text-decoration: line-through; }
 .profile-step-action { margin-left: auto; font-weight: 700; color: var(--primary); }
+.page-title-highlight { color: var(--primary) !important; font-family: var(--font-display), sans-serif !important; font-style: italic !important; font-weight: inherit; letter-spacing: -.045em; text-transform: none; }
 .verified-company-badge { display: inline-flex; align-items: center; gap: .25rem; margin-left: .35rem; border-radius: 999px; padding: .2rem .45rem; color: #16856a; background: color-mix(in srgb, #41b99c 12%, transparent); font-size: .72rem; font-weight: 750; }
 .job-report-area { border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); padding-top: .65rem; }
 .job-report-toggle { font-size: .8rem; opacity: .7; text-decoration: underline; text-underline-offset: 3px; }

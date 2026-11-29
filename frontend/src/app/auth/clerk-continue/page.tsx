@@ -69,7 +69,7 @@ function ClerkContinueForm() {
         <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
           One last step
         </p>
-        <h1 className="mb-3 text-3xl font-bold">Finish your HireHeaven account</h1>
+        <h1 className="mb-3 text-3xl font-bold">Finish your HireHeaven <em className="page-title-highlight">account</em></h1>
         {hasUnsupportedRequirement ? (
           <div className="space-y-4">
             <p className="text-sm opacity-75">

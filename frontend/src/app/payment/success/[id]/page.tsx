@@ -14,7 +14,7 @@ const PaymentVerification = () => {
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/30 mb-4">
           <CheckCircle size={40} className="text-green-600" />
         </div>
-        <h1 className="text-3xl font-bold mb-2">Payment Successful!</h1>
+        <h1 className="text-3xl font-bold mb-2">Payment <em className="page-title-highlight">Successful!</em></h1>
         <p className="text-base opacity-70 mb-8">
           Your Subscription is now active. Your transaction id is {id}
         </p>

@@ -1,5 +1,6 @@
 "use client";
 import JobFreshness from "@/components/job-freshness";
+import AccentTitle from "@/components/accent-title";
 import { todayForJobDeadline } from "@/lib/job-dates";
 import { useParams } from "next/navigation";
 import Cookies from "js-cookie";
@@ -269,7 +270,7 @@ const CompanyPage = () => {
                 </div>
 
                 <div className="flex-1 md:mb-4">
-                  <h1 className="text-3xl font-bold mb-2">{company.name}</h1>
+                  <h1 className="text-3xl font-bold mb-2"><AccentTitle text={company.name} /></h1>
                   <p className="text-base leading-relaxed opacity-80 max-w-3xl">
                     {company.description}
                   </p>

@@ -110,7 +110,7 @@ export default function SubscriptionPage() {
         <h1>
           Find your pace.
           <br />
-          <em>Choose your plan.</em>
+          <em className="page-title-highlight">Choose your plan.</em>
         </h1>
         <p>Start free, then add the tools that suit your next move.</p>
         <Link href="/workspace">Open your workspace →</Link>

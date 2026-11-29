@@ -52,7 +52,7 @@ const AppliedJobs: React.FC<AppliedJobsProps> = ({ applications }) => {
               <Briefcase size={20} className="text-blue-600" />
             </div>
           </div>
-          <h1 className="text-2xl font-bold">Your Applied Jobs</h1>
+          <h1 className="text-2xl font-bold">Your Applied <em className="page-title-highlight">Jobs</em></h1>
           <p className="text-sm font-bold">
             {applications.length} applications submitted
           </p>

@@ -29,7 +29,7 @@ export default function WorkspacePage() {
       <header className="workspace-heading">
         <span className="workspace-kicker">Your next chapter</span>
         <h1>
-          Make room for <em>what’s next.</em>
+          Make room for <em className="page-title-highlight">what’s next.</em>
         </h1>
         <p>
           {user?.role === "recruiter"

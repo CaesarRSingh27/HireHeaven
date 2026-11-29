@@ -1,5 +1,6 @@
 "use client";
 import JobMatch from "@/components/job-match";
+import AccentTitle from "@/components/accent-title";
 import ResumeDownload from "@/components/resume-download";
 import JobFreshness from "@/components/job-freshness";
 import { workspaceApi } from "@/lib/workspace";
@@ -152,7 +153,7 @@ const JobPage = () => {
                       </div>
 
                       <h1 className="text-3xl md:text-4xl font-bold mb-4 text-white">
-                        {job.title}
+                        <AccentTitle text={job.title} />
                       </h1>
                       <div className="flex items-center gap-2 text-base opacity-70 mb-2 text-white">
                         <Building2 size={18} />
