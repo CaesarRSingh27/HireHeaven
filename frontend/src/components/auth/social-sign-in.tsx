@@ -63,12 +63,9 @@ function ClerkSocialSignIn({ role }: { role?: "jobseeker" | "recruiter" }) {
         errors?: Array<{ code?: string }>;
       };
       const errorCode = clerkError.errors?.[0]?.code ?? clerkError.code ?? "unknown";
-      console.error(
-        `Clerk social sign-in could not start (${provider}; code=${errorCode}; status=${clerkError.status ?? "unknown"})`
-      );
       setBusyProvider(null);
       toast.error(
-        `${clerkProviders.find((option) => option.id === provider)?.label} sign-in could not be started. Please try again.`
+        `${clerkProviders.find((option) => option.id === provider)?.label} sign-in could not be started${errorCode === "unknown" ? "" : ` (${errorCode})`}. Please try again.`
       );
     }
   }
