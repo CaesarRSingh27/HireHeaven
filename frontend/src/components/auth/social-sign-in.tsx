@@ -62,11 +62,10 @@ function ClerkSocialSignIn({ role }: { role?: "jobseeker" | "recruiter" }) {
         status?: number;
         errors?: Array<{ code?: string }>;
       };
-      console.error("Clerk social sign-in could not start", {
-        provider,
-        code: clerkError.errors?.[0]?.code ?? clerkError.code,
-        status: clerkError.status,
-      });
+      const errorCode = clerkError.errors?.[0]?.code ?? clerkError.code ?? "unknown";
+      console.error(
+        `Clerk social sign-in could not start (${provider}; code=${errorCode}; status=${clerkError.status ?? "unknown"})`
+      );
       setBusyProvider(null);
       toast.error(
         `${clerkProviders.find((option) => option.id === provider)?.label} sign-in could not be started. Please try again.`
