@@ -189,6 +189,7 @@ export default function SubscriptionPage() {
                 disabled={
                   loading ||
                   !!busy ||
+                  checkoutStatus !== "loaded" ||
                   !testModeConfigured ||
                   user?.role !== plan.role ||
                   (plan.id === "featured" && !job)

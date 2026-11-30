@@ -5,6 +5,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import Cookies from "js-cookie";
 import axios from "axios";
+import { errorMessage } from "@/lib/errors";
 
 // Base URLs come from build-time env vars (NEXT_PUBLIC_* are inlined by Next.js).
 // In production behind nginx leave them all empty: requests go to the same
@@ -29,21 +30,31 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   const [isAuth, setIsAuth] = useState(false);
   const [loading, setLoading] = useState(true);
   const [btnLoading, setBtnLoading] = useState(false);
-
-  const token = Cookies.get("token");
+  const [applications, setApplications] = useState<Application[]>([]);
 
   async function fetchUser() {
+    if (!Cookies.get("token")) {
+      setUser(null);
+      setIsAuth(false);
+      setLoading(false);
+      return;
+    }
+
     try {
       const { data } = await axios.get(`${user_service}/api/user/me`, {
         headers: {
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${Cookies.get("token") ?? ""}`,
         },
       });
 
       setUser(data);
       setIsAuth(true);
     } catch (error) {
-      console.log(error);
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        Cookies.remove("token", { path: "/" });
+        setUser(null);
+        setApplications([]);
+      }
       setIsAuth(false);
     } finally {
       setLoading(false);
@@ -58,7 +69,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
         fromData,
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${Cookies.get("token") ?? ""}`,
           },
         }
       );
@@ -66,7 +77,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
       toast.success(data.message);
       fetchUser();
     } catch (error: any) {
-      toast.error(error.response.data.message);
+      toast.error(errorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -80,7 +91,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
         fromData,
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${Cookies.get("token") ?? ""}`,
           },
         }
       );
@@ -88,7 +99,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
       toast.success(data.message);
       fetchUser();
     } catch (error: any) {
-      toast.error(error.response.data.message);
+      toast.error(errorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -102,14 +113,14 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
         { name, phoneNumber, bio },
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${Cookies.get("token") ?? ""}`,
           },
         }
       );
       toast.success(data.message);
       fetchUser();
     } catch (error: any) {
-      toast.error(error.response.data.message);
+      toast.error(errorMessage(error));
     } finally {
       setBtnLoading(false);
     }
@@ -154,7 +165,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
           { skillName },
           {
             headers: {
-              Authorization: `Bearer ${token}`,
+              Authorization: `Bearer ${Cookies.get("token") ?? ""}`,
             },
           }
         );
@@ -183,14 +194,14 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
         { skillName: skill },
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${Cookies.get("token") ?? ""}`,
           },
         }
       );
       toast.success(data.message);
       fetchUser();
     } catch (error: any) {
-      toast.error(error.response.data.message);
+      toast.error(errorMessage(error));
     }
   }
 
@@ -202,7 +213,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
         { job_id },
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${Cookies.get("token") ?? ""}`,
           },
         }
       );
@@ -210,28 +221,36 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
       toast.success(data.message);
       fetchApplications();
     } catch (error: any) {
-      toast.error(error.response.data.message);
+      toast.error(errorMessage(error));
     } finally {
       setBtnLoading(false);
     }
   }
 
-  const [applications, setApplications] = useState<Application[]>([]);
-
   async function fetchApplications() {
+    if (!Cookies.get("token")) {
+      setApplications([]);
+      return;
+    }
+
     try {
       const { data } = await axios.get(
         `${user_service}/api/user/application/all`,
         {
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${Cookies.get("token") ?? ""}`,
           },
         }
       );
 
       setApplications(data);
     } catch (error) {
-      console.log(error);
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        Cookies.remove("token", { path: "/" });
+        setUser(null);
+        setIsAuth(false);
+        setApplications([]);
+      }
     }
   }
 

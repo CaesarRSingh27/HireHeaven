@@ -2,6 +2,7 @@ import axios from "axios";
 import Cookies from "js-cookie";
 import { job_service } from "@/context/AppContext";
 import type { Job } from "@/type";
+export { errorMessage } from "@/lib/errors";
 
 export const workspaceApi = (path: string, method = "GET", data?: unknown) =>
   axios({
@@ -10,11 +11,6 @@ export const workspaceApi = (path: string, method = "GET", data?: unknown) =>
     data,
     headers: { Authorization: `Bearer ${Cookies.get("token") ?? ""}` },
   });
-export const errorMessage = (error: unknown) =>
-  axios.isAxiosError(error)
-    ? error.response?.data?.message ||
-      "The request could not be completed. Please try again."
-    : "The request could not be completed. Please try again.";
 export interface Project {
   title: string;
   description: string;
