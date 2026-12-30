@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Sora, Caveat, Manrope } from "next/font/google";
 import "./globals.css";
 import "./identity.css";
+import "./distinctive.css";
 import NavBar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AppProvider } from "@/context/AppContext";

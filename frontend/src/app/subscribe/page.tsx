@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import axios from "axios";
 import Cookies from "js-cookie";
 import toast from "react-hot-toast";
@@ -106,14 +107,23 @@ export default function SubscriptionPage() {
   return (
     <main className="workspace-page plans-page">
       <MotionReveal className="workspace-heading">
-        <span className="workspace-kicker">Tools for the stretch you’re in</span>
-        <h1>
-          Find your pace.
-          <br />
-          <em className="page-title-highlight">Choose your plan.</em>
-        </h1>
-        <p>Start with the basics. Add a little help when you know what would make the next step easier.</p>
-        <Link href="/workspace">Open your workspace →</Link>
+        <div className="plans-intro-copy">
+          <span className="workspace-kicker">Tools for the stretch you’re in</span>
+          <h1>
+            Find your pace.
+            <br />
+            <em className="page-title-highlight">Choose your plan.</em>
+          </h1>
+          <p>Start with the basics. Add a little help when you know what would make the next step easier.</p>
+          <Link href="/workspace">Open your workspace →</Link>
+        </div>
+        <div className="plans-intro-art" aria-hidden="true">
+          <Image src="/violettee-anime.webp" alt="" width={480} height={640} priority />
+          <div className="plans-intro-note">
+            <span>A NOTE FOR YOUR NEXT MOVE</span>
+            Pick the support that fits the work in front of you.
+          </div>
+        </div>
       </MotionReveal>
       {error && <p role="alert">{error}</p>}
       {user && !testModeConfigured && (
