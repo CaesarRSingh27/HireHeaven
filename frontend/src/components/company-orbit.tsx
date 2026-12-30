@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 const companies = [
   { name: "ITC", src: "/company-logos/itc.svg", tone: "itc" },
   { name: "NVIDIA", src: "/company-logos/nvidia.svg", tone: "nvidia" },
@@ -17,9 +19,10 @@ export default function CompanyOrbit() {
   return (
     <section className="company-orbit-section" aria-label="Companies across the opportunity landscape">
       <div className="company-orbit-copy">
-      <span className="about-eyebrow">A few places work can take you</span>
-      <h2>Different worlds. <em>Open doors.</em></h2>
-      <p>From familiar names to industries you haven’t tried yet, the next good fit can come from an unexpected direction.</p>
+      <span className="about-eyebrow">THINK A LITTLE BIGGER</span>
+      <h2>A whole world<br />of <em>what if.</em></h2>
+      <p>Technology, finance, design, and everything in between. Your skills could take you somewhere unexpected.</p>
+      <small className="company-orbit-context">Company marks represent industries to explore.</small>
       </div>
       <div className="company-orbit" role="group" aria-label="Company logos orbiting HireHeaven: ITC, NVIDIA, Razorpay, Infosys, Tata, Adobe, OpenAI, Anthropic, Google, Microsoft, Amazon and Meta">
         <div className="company-orbit-arch" />
@@ -29,6 +32,7 @@ export default function CompanyOrbit() {
               <div
                 className={`company-orbit-stop company-orbit-stop-${index + 1}`}
                 key={name}
+                style={{ "--static-angle": `${90 + index * 180 / (companies.length - 1)}deg` } as CSSProperties}
               >
                 <span className="company-orbit-upright">
                   <span className={`company-orbit-logo ${tone}`}><img src={src} alt={name} /></span>

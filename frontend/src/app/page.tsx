@@ -5,7 +5,7 @@ import Loading from "@/components/loading";
 import ResumeAnalyzer from "@/components/resume-analyser";
 import { Button } from "@/components/ui/button";
 import { useAppData } from "@/context/AppContext";
-import { ArrowRight, Compass, FileCheck2, Search, Sparkles, UsersRound } from "lucide-react";
+import { ArrowRight, Compass, FileCheck2, Search, UsersRound } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import MotionCard from "@/components/motion-card";
@@ -22,14 +22,13 @@ const Home = () => {
   const { loading } = useAppData();
   if (loading) return <Loading />;
   return (
-    <div>
+    <main className="home-page">
       <Hero />
-      <CompanyOrbit />
       <section className="home-journey" aria-labelledby="home-journey-title">
         <MotionReveal className="home-section-heading">
-          <span className="about-eyebrow"><Sparkles size={15} /> A map with room to wander</span>
-          <h2 id="home-journey-title">One move at a time. <em>That’s enough.</em></h2>
-          <p>Look around, put your experience into words, and see which direction feels worth a closer look.</p>
+          <span className="about-eyebrow">THE POSSIBILITIES ARE PERSONAL</span>
+          <h2 id="home-journey-title">There’s more than<br />one <em>way in.</em></h2>
+          <p>A role worth exploring. A story worth telling. A new direction you hadn’t considered.</p>
         </MotionReveal>
         <div className="home-journey-grid">
           {journeySteps.map(({ label, icon: Icon, title, text, action, href }) => (
@@ -43,24 +42,25 @@ const Home = () => {
           ))}
         </div>
       </section>
+      <CompanyOrbit />
       <CarrerGuide />
       <ResumeAnalyzer />
       <section className="home-audience" aria-labelledby="home-audience-title">
         <div className="home-audience-copy">
-          <span className="about-eyebrow"><UsersRound size={15} /> For people looking, and teams looking too</span>
-          <h2 id="home-audience-title">A good match starts with <em>a conversation.</em></h2>
+          <span className="about-eyebrow"><UsersRound size={15} /> GOOD COMPANY STARTS HERE</span>
+          <h2 id="home-audience-title">Find your people.<br /><em>Do your thing.</em></h2>
           <p>Find a role that makes sense for your life, or meet someone who could move your team forward. Start where you are.</p>
           <div className="home-audience-highlights"><span>Roles with real details</span><span>People beyond a résumé</span></div>
         </div>
         <div className="home-audience-side">
-          <div className="home-audience-illustration" aria-hidden="true"><span>HH / WAYFINDER</span><strong>Meet at<br /><em>the next turn.</em></strong><i>↗</i></div>
+          <div className="home-audience-illustration" aria-hidden="true">↗</div>
           <div className="home-audience-actions">
           <Link href="/jobs"><Button size="lg" className="gap-2">Find A Job <ArrowRight size={18} /></Button></Link>
           <Link href="/register"><Button size="lg" variant="outline" className="gap-2">Meet Your Next Hire <ArrowRight size={18} /></Button></Link>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 

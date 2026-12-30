@@ -69,7 +69,7 @@ export default function SubscriptionPage() {
         order_id: data.order.id,
         name: "HireHeaven",
         description: `${plan.name} · ${plan.days} days`,
-        theme: { color: "#cf5039" },
+        theme: { color: "#2749e8" },
         modal: { ondismiss: () => setBusy("") },
         handler: async (response: {
           razorpay_order_id: string;

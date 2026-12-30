@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Caveat, Manrope } from "next/font/google";
+import { Sora, Caveat, Manrope } from "next/font/google";
 import "./globals.css";
+import "./identity.css";
 import NavBar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AppProvider } from "@/context/AppContext";
 import ClerkAuthProvider from "@/components/auth/clerk-auth-provider";
 import RezeChat from "@/components/reze-chat";
+import SiteFooter from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: "HireHeaven | Find your next opportunity",
@@ -15,10 +17,10 @@ export const metadata: Metadata = {
 };
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
-const wayfinderDisplay = Barlow_Condensed({
+const displayFont = Sora({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-handwriting", display: "swap" });
@@ -30,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${manrope.variable} ${wayfinderDisplay.variable} ${caveat.variable}`}>
+      <body className={`${manrope.variable} ${displayFont.variable} ${caveat.variable}`}>
         <ClerkAuthProvider>
           <AppProvider>
             <ThemeProvider
@@ -41,6 +43,7 @@ export default function RootLayout({
             >
               <NavBar />
               {children}
+              <SiteFooter />
               <RezeChat />
             </ThemeProvider>
           </AppProvider>

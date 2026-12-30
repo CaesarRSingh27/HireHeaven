@@ -42,6 +42,7 @@ const JobsPage = () => {
   const [hasMore, setHasMore] = useState(false);
   const [title, setTitle] = useState("");
   const [location, setLocation] = useState("");
+  const [filtersReady, setFiltersReady] = useState(false);
 
   const token = Cookies.get("token");
   const requestId = useRef(0);
@@ -71,8 +72,16 @@ const JobsPage = () => {
   }
 
   useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    setTitle(query.get("title") || "");
+    setLocation(query.get("location") || "");
+    setExtra({ ...emptyFilters, experience: query.get("experience") || "", work_location: query.get("work_location") || "" });
+    setFiltersReady(true);
+  }, []);
+  useEffect(() => {
+    if (!filtersReady) return;
     fetchJobs();
-  }, [title, location, extra, page]);
+  }, [title, location, extra, page, filtersReady]);
   useEffect(() => { setPage(1); }, [title, location, extra]);
 
   const clickEvent = () => {

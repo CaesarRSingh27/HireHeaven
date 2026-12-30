@@ -27,7 +27,7 @@ export default function WorkspacePage() {
   return (
     <main className="workspace-page dashboard-page">
       <header className="workspace-heading">
-        <span className="workspace-kicker">Your work map</span>
+        <span className="workspace-kicker">YOUR NEXT CHAPTER</span>
         <h1>
           Here’s where you are. <em className="page-title-highlight">What’s next?</em>
         </h1>
