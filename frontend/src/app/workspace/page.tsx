@@ -27,14 +27,14 @@ export default function WorkspacePage() {
   return (
     <main className="workspace-page dashboard-page">
       <header className="workspace-heading">
-        <span className="workspace-kicker">Your next chapter</span>
+        <span className="workspace-kicker">Your work map</span>
         <h1>
-          Make room for <em className="page-title-highlight">what’s next.</em>
+          Here’s where you are. <em className="page-title-highlight">What’s next?</em>
         </h1>
         <p>
           {user?.role === "recruiter"
-            ? "Bring the right people closer, one thoughtful step at a time."
-            : "Keep your opportunities, preparation, and story in one place."}
+            ? "See who’s in the pipeline, what needs a reply, and where your next good conversation might start."
+            : "Keep the roles, preparation, and conversations you’re juggling in one place."}
         </p>
         <div className="workspace-links">
           {user?.role === "admin" && <Link href="/admin">Open admin dashboard →</Link>}

@@ -37,7 +37,7 @@ export default function AdminPage() {
   if (user?.role !== "admin") return <main className="workspace-page"><section className="workspace-card admin-access-card"><span className="workspace-kicker">Restricted area</span><h1>Administrator access <em className="page-title-highlight">required.</em></h1><p>Sign in with an authorized HireHeaven admin account to review platform activity.</p><Link href={user ? "/workspace" : "/login"}>{user ? "Return to workspace →" : "Sign in →"}</Link></section></main>;
 
   return <main className="workspace-page admin-page">
-    <header className="workspace-heading"><span className="workspace-kicker">HireHeaven operations</span><h1>Trust, safety & <em className="page-title-highlight">verification.</em></h1><p>Review flagged openings, confirm company identities, and respond to account concerns.</p></header>
+    <header className="workspace-heading"><span className="workspace-kicker">Platform stewards</span><h1>Keep the marketplace <em className="page-title-highlight">trustworthy.</em></h1><p>Review reported openings, confirm company identities, and help people feel safe taking the next step.</p></header>
     {error && <section className="workspace-card"><p role="alert">{error}</p><button onClick={() => void load()}>Retry</button></section>}
     {!data && !error && <p role="status">Loading moderation queue…</p>}
     {data && <div className="workspace-stack">

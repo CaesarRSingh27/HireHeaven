@@ -17,9 +17,9 @@ export default function CompanyOrbit() {
   return (
     <section className="company-orbit-section" aria-label="Companies across the opportunity landscape">
       <div className="company-orbit-copy">
-        <span className="about-eyebrow">Beyond the usual route</span>
-        <h2>Good work lives <em>everywhere.</em></h2>
-        <p>Different industries. Different ways to grow. Plenty of room to find a path that feels like yours.</p>
+      <span className="about-eyebrow">A few places work can take you</span>
+      <h2>Different worlds. <em>Open doors.</em></h2>
+      <p>From familiar names to industries you haven’t tried yet, the next good fit can come from an unexpected direction.</p>
       </div>
       <div className="company-orbit" role="group" aria-label="Company logos orbiting HireHeaven: ITC, NVIDIA, Razorpay, Infosys, Tata, Adobe, OpenAI, Anthropic, Google, Microsoft, Amazon and Meta">
         <div className="company-orbit-arch" />

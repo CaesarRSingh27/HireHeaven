@@ -69,7 +69,7 @@ export default function SubscriptionPage() {
         order_id: data.order.id,
         name: "HireHeaven",
         description: `${plan.name} · ${plan.days} days`,
-        theme: { color: "#8962ec" },
+        theme: { color: "#cf5039" },
         modal: { ondismiss: () => setBusy("") },
         handler: async (response: {
           razorpay_order_id: string;
@@ -106,13 +106,13 @@ export default function SubscriptionPage() {
   return (
     <main className="workspace-page plans-page">
       <MotionReveal className="workspace-heading">
-        <span className="workspace-kicker">A little more possibility</span>
+        <span className="workspace-kicker">Tools for the stretch you’re in</span>
         <h1>
           Find your pace.
           <br />
           <em className="page-title-highlight">Choose your plan.</em>
         </h1>
-        <p>Start free, then add the tools that suit your next move.</p>
+        <p>Start with the basics. Add a little help when you know what would make the next step easier.</p>
         <Link href="/workspace">Open your workspace →</Link>
       </MotionReveal>
       {error && <p role="alert">{error}</p>}

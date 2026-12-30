@@ -2384,7 +2384,7 @@ label,
 .profile-completion-card { display: grid; gap: 1rem; }
 .profile-completion-card h2 { margin: .3rem 0; }
 .profile-progress-track { height: 9px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--primary) 13%, transparent); }
-.profile-progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7357e8, #b681e9); transition: width .45s ease; }
+.profile-progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-river), var(--brand-marigold)); transition: width .45s ease; }
 .profile-checklist { display: grid; gap: .65rem; padding: 0; margin: 0; list-style: none; }
 .profile-checklist li { display: flex; align-items: center; gap: .7rem; }
 .profile-checklist li > span { color: var(--primary); font-weight: 800; }
@@ -2414,7 +2414,7 @@ label,
 .application-response-age { opacity: .72; }
 @media (max-width: 640px) { .admin-section-heading, .admin-review-row { flex-direction: column; } .admin-row-actions { width: 100%; flex-basis: auto; } }
 
-/* HireHeaven's editorial system. The app keeps its ink and violet palette, while each route gets its own page rhythm. */
+/* Earlier editorial pass. Shared page layout overrides continue in the wayfinding system below. */
 :root {
   --journal-paper: oklch(0.982 0.012 88);
   --journal-rule: color-mix(in oklch, var(--foreground) 15%, transparent);
@@ -2975,4 +2975,538 @@ label,
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-copy > *, .hero-title-line > span, .hero-title-accent > span, .auth-story-portrait img { animation: none !important; }
+}
+
+/* HireHeaven wayfinding system. Warm paper, river-green ink, and a vermilion route. */
+:root {
+  --background: #f4efe3;
+  --foreground: #1b332d;
+  --card: #fffaf0;
+  --card-foreground: #1b332d;
+  --popover: #fffaf0;
+  --popover-foreground: #1b332d;
+  --primary: #cf5039;
+  --primary-foreground: #fff8ed;
+  --secondary: #d7e4d8;
+  --secondary-foreground: #24463e;
+  --muted: #e9e3d5;
+  --muted-foreground: #5f6d65;
+  --accent: #f0c65d;
+  --accent-foreground: #43371c;
+  --border: #c9c6b7;
+  --input: #9ea99e;
+  --ring: #cd553f;
+  --sidebar: #ebe6d9;
+  --sidebar-foreground: #1b332d;
+  --sidebar-primary: #cf5039;
+  --sidebar-primary-foreground: #fff8ed;
+  --sidebar-accent: #d7e4d8;
+  --sidebar-accent-foreground: #24463e;
+  --sidebar-border: #c9c6b7;
+  --sidebar-ring: #cd553f;
+  --brand-river: #477f70;
+  --brand-marigold: #f0c65d;
+  --brand-vermilion: #cf5039;
+  --brand-deep: #17352f;
+  --chart-1: #cf5039;
+  --chart-2: #477f70;
+  --chart-3: #f0c65d;
+  --chart-4: #517ea1;
+  --chart-5: #9c6d42;
+  --journal-paper: #fffaf0;
+  --journal-rule: rgb(27 51 45 / 18%);
+  --journal-ink-soft: #53645d;
+}
+
+.dark {
+  --background: #12241f;
+  --foreground: #f4eedf;
+  --card: #1b312a;
+  --card-foreground: #f4eedf;
+  --popover: #1b312a;
+  --popover-foreground: #f4eedf;
+  --primary: #f0775c;
+  --primary-foreground: #1f2923;
+  --secondary: #243e35;
+  --secondary-foreground: #e7ecdc;
+  --muted: #20332d;
+  --muted-foreground: #b4bdb1;
+  --accent: #dbc26e;
+  --accent-foreground: #282718;
+  --border: #3a5147;
+  --input: #52685c;
+  --ring: #f0775c;
+  --sidebar: #182b25;
+  --sidebar-foreground: #f4eedf;
+  --sidebar-primary: #f0775c;
+  --sidebar-primary-foreground: #1f2923;
+  --sidebar-accent: #243e35;
+  --sidebar-accent-foreground: #e7ecdc;
+  --sidebar-border: #3a5147;
+  --sidebar-ring: #f0775c;
+  --brand-river: #78a996;
+  --brand-marigold: #dbc26e;
+  --brand-vermilion: #f0775c;
+  --brand-deep: #0e1d19;
+  --chart-1: #f0775c;
+  --chart-2: #78a996;
+  --chart-3: #dbc26e;
+  --chart-4: #83aace;
+  --chart-5: #c49b69;
+  --journal-paper: #1b312a;
+  --journal-rule: rgb(244 238 223 / 18%);
+  --journal-ink-soft: #d5d9ca;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    background-image:
+      linear-gradient(rgb(71 127 112 / 3%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(71 127 112 / 3%) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display), "Arial Narrow", sans-serif;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+}
+
+[data-slot="button"] {
+  border-color: var(--brand-deep);
+  border-radius: .34rem .9rem .34rem .9rem;
+  box-shadow: 3px 3px 0 var(--brand-deep);
+  font-size: .92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+[data-slot="button"]:not(:disabled):hover {
+  box-shadow: 4px 5px 0 var(--brand-deep);
+}
+[data-slot="card"] {
+  border-color: color-mix(in srgb, var(--brand-deep) 20%, transparent);
+  border-radius: .35rem 1.4rem .35rem 1.4rem;
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--brand-river) 30%, transparent);
+}
+[data-slot="card"]:hover {
+  box-shadow: 5px 6px 0 color-mix(in srgb, var(--brand-river) 32%, transparent);
+}
+
+.site-header {
+  border-top: .24rem solid var(--brand-vermilion);
+  border-bottom: 1px solid var(--journal-rule);
+  background: color-mix(in srgb, var(--background) 94%, transparent);
+  backdrop-filter: blur(14px) saturate(1.05);
+}
+.site-brand { gap: .5rem; }
+.site-brand-mark { width: 2.2rem; height: 2.2rem; }
+.site-brand-wordmark {
+  color: var(--foreground);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+.site-brand-wordmark .brand-initial { color: var(--primary); }
+.site-brand-tagline { color: var(--muted-foreground); letter-spacing: .16em; }
+.site-nav-link { font-weight: 650; }
+.site-nav-link:hover, .site-nav-link.is-active { color: var(--primary); }
+.site-nav-link.is-active::after { height: 3px; background: var(--brand-vermilion); }
+.nav-join-button { border-radius: .34rem .9rem .34rem .9rem; }
+
+.hero-shell {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(113deg, color-mix(in srgb, var(--secondary) 40%, var(--background)), var(--background) 64%);
+}
+.hero-shell::before {
+  top: 4%;
+  right: -3rem;
+  width: min(56vw, 52rem);
+  height: min(58vw, 42rem);
+  border: 0;
+  border-radius: 0;
+  background: url("/hireheaven-pathwork.svg") center / contain no-repeat;
+  opacity: .8;
+  transform: rotate(3deg);
+}
+.hero-shell::after { content: none; }
+.hero-grid {
+  max-width: 84rem;
+  padding-top: clamp(3.6rem, 7vw, 6.2rem);
+  padding-bottom: clamp(3.7rem, 7vw, 6rem);
+}
+.hero-kicker {
+  gap: .65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--brand-river);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.hero-kicker-mark {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: .2rem .65rem .2rem .65rem;
+  background: var(--brand-vermilion);
+}
+.hero-title {
+  max-width: 11ch;
+  margin-top: 1.1rem;
+  font-family: var(--font-display), "Arial Narrow", sans-serif;
+  font-size: clamp(4rem, 8.8vw, 8.2rem);
+  font-weight: 700;
+  line-height: .82;
+  letter-spacing: -.035em;
+}
+.hero-title-line { overflow: visible; }
+.hero-title-line > span { animation: none; }
+.hero-title-accent {
+  margin-top: .12em;
+  padding: 0;
+  color: var(--primary);
+  font-family: var(--font-handwriting), cursive;
+  font-size: 1.18em;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: -.045em;
+  line-height: .9;
+}
+.hero-title-accent > span { animation: none; }
+.hero-description { max-width: 33rem; line-height: 1.75; }
+.hero-actions { margin-top: 1.55rem; }
+.hero-proof { margin-top: 1.6rem; color: var(--foreground); font-size: .76rem; }
+.hero-proof-item svg { color: var(--brand-river); }
+.hero-colophon {
+  gap: .7rem;
+  margin-top: 1.4rem;
+  border-top: 0;
+}
+.hero-colophon::before {
+  width: 2rem;
+  height: 2px;
+  background: var(--brand-vermilion);
+  content: "";
+}
+.hero-colophon span:first-child { color: var(--brand-river); }
+.hero-colophon span:last-child { color: var(--foreground); font-family: var(--font-ui), sans-serif; font-size: .76rem; font-style: normal; }
+.hero-art-panel {
+  min-height: 33rem;
+  border: 1px solid color-mix(in srgb, var(--brand-deep) 30%, transparent);
+  border-radius: .4rem 6rem .4rem 3.4rem;
+  background:
+    url("/hireheaven-pathwork.svg") center / 120% auto no-repeat,
+    linear-gradient(155deg, #234b3f, #122b25 75%);
+  box-shadow: 9px 9px 0 var(--brand-marigold);
+}
+.hero-art-panel::before {
+  width: 78%;
+  height: 78%;
+  border: 1px solid rgb(240 198 93 / 45%);
+  border-radius: 48% 52% 48% 52%;
+  box-shadow: 0 0 0 1.2rem rgb(240 198 93 / 7%), 0 0 0 2.4rem rgb(240 198 93 / 4%);
+}
+.talent-character {
+  max-width: min(100%, 32rem);
+  max-height: 29.5rem;
+  filter: drop-shadow(0 18px 24px rgb(8 18 14 / 34%));
+  mix-blend-mode: screen;
+}
+.guide-orbit { border-color: rgb(240 198 93 / 32%); }
+.guide-orbit-two { border-color: rgb(255 248 237 / 30%); }
+.guide-spark { color: var(--brand-marigold); }
+.floating-card {
+  gap: .6rem;
+  padding: .7rem .8rem;
+  border: 0;
+  border-radius: .3rem .8rem .3rem .8rem;
+  background: var(--brand-marigold);
+  box-shadow: 4px 4px 0 var(--brand-deep);
+  backdrop-filter: none;
+}
+.floating-icon { color: var(--brand-deep); }
+.floating-card > div:last-child strong, .floating-card > div:last-child span { color: var(--brand-deep); }
+.hero-art-note {
+  top: 5%;
+  left: 5%;
+  max-width: 41%;
+  padding: .62rem .85rem;
+  border: 0;
+  border-radius: .2rem .75rem .2rem .75rem;
+  background: var(--brand-marigold);
+  box-shadow: 4px 4px 0 var(--brand-deep);
+  transform: rotate(-3deg);
+}
+.hero-art-note span { font-family: var(--font-ui), sans-serif; font-size: .59rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.hero-art-note strong { font-family: var(--font-display), sans-serif; font-size: 1.3rem; letter-spacing: -.01em; }
+
+.company-orbit-section {
+  border-block: 1px solid var(--journal-rule);
+  background: color-mix(in srgb, var(--card) 38%, transparent);
+}
+.company-orbit-copy h2 { font-family: var(--font-display), sans-serif; font-weight: 600; letter-spacing: -.02em; }
+.company-orbit-copy h2 em { color: var(--brand-vermilion); }
+.company-orbit-arch { border-color: color-mix(in srgb, var(--brand-river) 45%, transparent); box-shadow: 0 0 0 1.1rem color-mix(in srgb, var(--brand-river) 7%, transparent), 0 0 0 2.2rem color-mix(in srgb, var(--brand-river) 4%, transparent); }
+.company-orbit-core { border-color: var(--brand-vermilion); box-shadow: 0 0 0 .55rem color-mix(in srgb, var(--brand-marigold) 18%, transparent); }
+
+.home-journey, .home-audience, .career-section, .resume-section { width: min(100% - 3rem, 84rem); }
+.home-journey { padding-top: clamp(2.2rem, 5vw, 4rem); }
+.home-section-heading { max-width: 56rem; margin-bottom: 3rem; }
+.home-section-heading h2 { font-family: var(--font-display), sans-serif; font-size: clamp(3rem, 6.5vw, 5.8rem); font-weight: 600; letter-spacing: -.035em; line-height: .88; }
+.home-section-heading h2 em { color: var(--brand-river); font-family: var(--font-handwriting), cursive; font-size: 1.08em; font-style: normal; font-weight: 700; }
+.about-eyebrow { color: var(--brand-vermilion); font-size: .64rem; letter-spacing: .14em; }
+.home-journey-grid {
+  position: relative;
+  gap: clamp(1rem, 3vw, 2.6rem);
+  padding-top: 1.7rem;
+}
+.home-journey-grid::before {
+  position: absolute;
+  top: .55rem;
+  right: 4%;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-vermilion), var(--brand-marigold) 52%, var(--brand-river));
+  content: "";
+}
+.home-journey-card {
+  min-height: 17rem;
+  padding: 1.2rem .15rem 1rem;
+  border: 0;
+  border-top: 1px solid var(--journal-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.home-journey-card::before { display: none; }
+.home-journey-card::after {
+  position: absolute;
+  top: -1.72rem;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--background);
+  border-radius: 50%;
+  background: var(--journey-accent, var(--brand-vermilion));
+  box-shadow: 0 0 0 1px var(--journey-accent, var(--brand-vermilion));
+  content: "";
+}
+.home-journey-card:nth-child(2) { --journey-accent: var(--brand-marigold); }
+.home-journey-card:nth-child(3) { --journey-accent: var(--brand-river); }
+.home-journey-icon { width: 2.5rem; height: 2.5rem; border: 1px solid var(--journal-rule); border-radius: .25rem .8rem .25rem .8rem; color: var(--journey-accent, var(--brand-vermilion)); background: var(--card); }
+.home-journey-kicker { margin-top: 1.1rem; color: var(--brand-river); font-size: .6rem; letter-spacing: .13em; }
+.home-journey-card h3 { font-family: var(--font-display), sans-serif; font-size: clamp(1.55rem, 2vw, 1.85rem); font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+.home-journey-card p { max-width: 22rem; line-height: 1.7; }
+.home-journey-action { color: var(--brand-vermilion); font-weight: 750; }
+
+.career-feature-shell, .resume-feature-shell {
+  gap: clamp(2.4rem, 6vw, 5.6rem);
+  border: 1px solid var(--journal-rule);
+  border-left: .55rem solid var(--brand-river);
+  border-radius: .35rem 2.7rem .35rem .35rem;
+  background: var(--card);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--brand-river) 26%, transparent);
+}
+.career-feature-shell::after, .resume-feature-shell::after { border-color: color-mix(in srgb, var(--brand-marigold) 38%, transparent); }
+.career-feature-art { border: 0; border-radius: .2rem 2rem .2rem 2rem; box-shadow: 6px 6px 0 var(--brand-deep); }
+.career-art-sticker { border-radius: .2rem .8rem .2rem .8rem; color: var(--brand-deep); background: var(--brand-marigold); box-shadow: 3px 3px 0 var(--brand-deep); }
+.career-art-sticker svg { color: var(--brand-vermilion); }
+.career-art-insight { border-radius: .2rem .85rem .2rem .85rem; }
+.career-insight-icon { color: var(--brand-deep); background: var(--brand-marigold); }
+.feature-overline { color: var(--brand-river); }
+.feature-overline > span { color: var(--primary-foreground); background: var(--brand-vermilion); border-radius: .2rem .7rem .2rem .7rem; box-shadow: 3px 3px 0 var(--brand-deep); }
+.feature-display-title { font-family: var(--font-display), sans-serif; font-size: clamp(3rem, 5vw, 4.8rem) !important; font-weight: 600; letter-spacing: -.025em; line-height: .88; }
+.feature-display-title em { color: var(--brand-vermilion); }
+.career-path-steps > div { border: 0; border-bottom: 1px solid var(--journal-rule); border-radius: 0; background: transparent; }
+.career-path-steps span { color: var(--brand-river); }
+.resume-feature-shell { border-left-color: var(--brand-vermilion); background: color-mix(in srgb, var(--brand-marigold) 13%, var(--card)); }
+.resume-overline > span { color: var(--primary-foreground); background: var(--brand-vermilion); }
+.resume-feature-points svg { color: var(--brand-river); background: color-mix(in srgb, var(--brand-river) 14%, var(--card)); border-radius: .2rem .65rem .2rem .65rem; }
+.resume-preview-stage { border-radius: .2rem 1.6rem .2rem 1.6rem; }
+
+.home-audience {
+  border: 0;
+  border-radius: .35rem 3rem .35rem 3rem;
+  background: var(--brand-deep) url("/hireheaven-pathwork.svg") 110% 44% / 47rem auto no-repeat;
+  box-shadow: 8px 8px 0 var(--brand-marigold);
+  color: #fff8ed;
+}
+.home-audience .about-eyebrow { color: var(--brand-marigold); }
+.home-audience h2 { font-family: var(--font-display), sans-serif; font-size: clamp(2.8rem, 5.4vw, 5rem); font-weight: 600; letter-spacing: -.025em; line-height: .88; }
+.home-audience h2 em { color: var(--brand-marigold); }
+.home-audience p { color: rgb(255 248 237 / 76%); }
+.home-audience-highlights span { border: 1px solid rgb(255 248 237 / 25%); border-radius: 0; background: rgb(255 248 237 / 7%); color: #fff8ed; }
+.home-audience-illustration { border: 1px solid rgb(240 198 93 / 65%); border-radius: 50% 50% .3rem .3rem; background: transparent; color: var(--brand-marigold); box-shadow: none; }
+.home-audience-illustration > span { font-size: .56rem; letter-spacing: .12em; }
+.home-audience-illustration > strong { font-family: var(--font-display), sans-serif; }
+.home-audience-illustration > strong em { color: #fff8ed; }
+.home-audience-illustration > i { color: var(--brand-marigold); }
+
+.about-page { max-width: 84rem; }
+.about-hero { gap: clamp(2rem, 6vw, 6rem); }
+.about-hero-copy h1, .about-story-heading h2, .about-section-heading h2, .about-cta h2 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.about-hero-copy h1 { max-width: 10ch; font-size: clamp(3.9rem, 7vw, 6.6rem); line-height: .84; }
+.about-hero-copy h1 em { display: inline-block; }
+.page-title-highlight { color: var(--brand-vermilion) !important; font-size: 1.12em; }
+.about-hero-copy > p { max-width: 33rem; }
+.about-photo-frame {
+  border: 1px solid var(--brand-deep);
+  border-radius: .2rem 4rem .2rem 4rem;
+  box-shadow: 8px 8px 0 var(--brand-marigold);
+}
+.about-photo { filter: saturate(.82) sepia(.08); }
+.about-photo-label { border-radius: .2rem .85rem .2rem .85rem; background: var(--brand-deep); color: #fff8ed; }
+.about-photo-label small { color: rgb(255 248 237 / 72%); }
+.about-stamp { border-color: var(--brand-vermilion); background: var(--brand-marigold); color: var(--brand-deep); transform: rotate(7deg); }
+.about-story { border-block: 1px solid var(--journal-rule); }
+.about-story-heading h2 { font-size: clamp(3rem, 5.4vw, 5rem); line-height: .87; }
+.about-story-heading h2 span { color: var(--brand-river); }
+.about-story-lead { font-family: var(--font-display), sans-serif; font-size: clamp(1.8rem, 2.8vw, 2.6rem); line-height: 1.03; }
+.about-journey-grid { position: relative; gap: clamp(1rem, 3vw, 2.6rem); padding-top: 1.4rem; }
+.about-journey-grid::before { position: absolute; top: .4rem; right: 2%; left: 0; height: 2px; background: linear-gradient(90deg, var(--brand-vermilion), var(--brand-marigold), var(--brand-river)); content: ""; }
+.about-journey-card { border: 0; border-top: 1px solid var(--journal-rule); background: transparent; box-shadow: none; }
+.about-journey-card::before { top: -1.4rem; left: 0; width: .8rem; height: .8rem; border-radius: 50%; background: var(--brand-vermilion); }
+.about-journey-card:nth-child(2)::before { background: var(--brand-marigold); }
+.about-journey-card:nth-child(3)::before { background: var(--brand-river); }
+.about-journey-grid .about-journey-card h3, .about-value-card h3 { font-family: var(--font-display), sans-serif; font-size: 1.7rem; font-weight: 600; }
+.about-value-card { border-radius: .2rem 1.5rem .2rem 1.5rem; box-shadow: 4px 5px 0 color-mix(in srgb, var(--brand-river) 23%, transparent); }
+.about-value-lilac { background: color-mix(in srgb, var(--brand-marigold) 15%, var(--card)); }
+.about-value-peach { background: color-mix(in srgb, var(--brand-vermilion) 9%, var(--card)); }
+.about-value-mint { background: color-mix(in srgb, var(--brand-river) 11%, var(--card)); }
+.about-cta { border-radius: .35rem 2.7rem .35rem 2.7rem; background: var(--brand-deep) url("/hireheaven-pathwork.svg") 105% 48% / 36rem auto no-repeat; box-shadow: 7px 7px 0 var(--brand-marigold); color: #fff8ed; }
+.about-cta h2 { color: #fff8ed; }
+.about-cta p { color: rgb(255 248 237 / 74%); }
+.about-cta .about-eyebrow { color: var(--brand-marigold); }
+
+.jobs-page > .max-w-7xl { width: min(100% - 3rem, 84rem); }
+.jobs-page h1 { font-family: var(--font-display), sans-serif; font-size: clamp(3.5rem, 6vw, 5.5rem); font-weight: 600; line-height: .88; }
+.jobs-character-guide {
+  border: 1px solid var(--brand-river);
+  border-left: .6rem solid var(--brand-vermilion);
+  border-radius: .35rem 3rem .35rem .35rem;
+  background: color-mix(in srgb, var(--secondary) 58%, var(--card)) url("/hireheaven-pathwork.svg") 105% 47% / 32rem auto no-repeat;
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--brand-river) 26%, transparent);
+}
+.jobs-character-copy h2 { font-family: var(--font-display), sans-serif; font-size: clamp(2.3rem, 4vw, 3.5rem); font-weight: 600; letter-spacing: -.025em; }
+.jobs-guide-link { color: var(--brand-vermilion); font-weight: 750; }
+.jobs-page [data-slot="card"] { background: var(--card); }
+.jobs-page .workspace-links button { border-color: color-mix(in srgb, var(--brand-river) 32%, var(--border)); border-radius: .2rem .7rem .2rem .7rem; background: var(--card); }
+
+.plans-page .workspace-heading {
+  padding: clamp(1.8rem, 4vw, 3rem) 0;
+  border: 0;
+  border-block: 1px solid var(--journal-rule);
+  border-radius: 0;
+  background: transparent;
+}
+.plans-page .workspace-heading::after { background-image: url("/hireheaven-pathwork.svg"); opacity: .85; }
+.plans-page .workspace-heading h1 { max-width: 14ch; font-family: var(--font-display), sans-serif; font-size: clamp(4rem, 7vw, 6.8rem); font-weight: 600; line-height: .82; }
+.plans-page .workspace-pricing .workspace-card {
+  border: 1px solid var(--journal-rule);
+  border-radius: .3rem 1.7rem .3rem 1.7rem;
+  background: var(--card);
+  box-shadow: 4px 5px 0 color-mix(in srgb, var(--brand-river) 26%, transparent);
+}
+.plans-page .workspace-pricing .workspace-card:nth-child(2) {
+  border-color: var(--brand-vermilion);
+  background: color-mix(in srgb, var(--brand-marigold) 17%, var(--card));
+  transform: translateY(-.65rem);
+}
+.plans-page .workspace-pricing .workspace-card h2 { font-family: var(--font-display), sans-serif; font-size: 2rem; font-weight: 600; }
+.plans-page .workspace-price { color: var(--brand-vermilion); font-family: var(--font-display), sans-serif; font-size: clamp(3rem, 5vw, 4.2rem); }
+.plans-page .workspace-pricing li::before { color: var(--brand-river); }
+.plans-page .workspace-pricing .workspace-card > a { color: var(--brand-vermilion); font-weight: 750; }
+
+.workspace-page:not(.plans-page) .workspace-heading h1 { font-family: var(--font-display), sans-serif; font-size: clamp(3.4rem, 6vw, 5.6rem); font-weight: 600; line-height: .86; }
+.workspace-page:not(.plans-page) .workspace-card { border-radius: .3rem 1.3rem .3rem 1.3rem; background: var(--card); box-shadow: 4px 5px 0 color-mix(in srgb, var(--brand-river) 22%, transparent); }
+.workspace-page:not(.plans-page) .workspace-summary > div { border-left: 3px solid var(--brand-vermilion); border-radius: 0 .9rem 0 .9rem; background: color-mix(in srgb, var(--secondary) 48%, var(--card)); }
+.workspace-page:not(.plans-page) .workspace-tabs { border-radius: .2rem .8rem .2rem .8rem; background: var(--card); }
+.workspace-page:not(.plans-page) .workspace-tabs [aria-selected="true"] { background: var(--brand-vermilion); color: var(--primary-foreground); box-shadow: none; }
+.profile-progress-track span { background: linear-gradient(90deg, var(--brand-river), var(--brand-marigold)); }
+.profile-checklist li > span { color: var(--brand-river); }
+
+.contact-heading h1 { max-width: 11ch; font-family: var(--font-display), sans-serif; font-size: clamp(4rem, 7vw, 6rem); font-weight: 600; line-height: .84; }
+.contact-heading-rule { width: 5rem; height: 4px; background: var(--brand-vermilion); }
+.contact-details-card, .contact-form-card { border: 1px solid var(--journal-rule); border-radius: .35rem 2rem .35rem 2rem; box-shadow: 5px 6px 0 color-mix(in srgb, var(--brand-river) 24%, transparent); }
+.contact-details-card { background: var(--brand-deep); color: #fff8ed; }
+.contact-details-card :is(h2, strong, .contact-intro, .contact-detail-row, .contact-hours, .contact-note) { color: #fff8ed; }
+.contact-details-card :is(small, .contact-kicker, .contact-character-copy span) { color: var(--brand-marigold); }
+.contact-detail-row, .contact-hours { border-color: rgb(255 248 237 / 20%); }
+.contact-icon { border-radius: .2rem .7rem .2rem .7rem; color: var(--brand-deep); background: var(--brand-marigold); }
+.contact-character-guide { border-top: 1px solid rgb(255 248 237 / 20%); }
+.contact-character-copy { background: var(--brand-marigold); color: var(--brand-deep); }
+.contact-character-copy span, .contact-character-copy p { color: var(--brand-deep) !important; }
+.contact-form-card { background: var(--card); }
+.contact-card-heading h2, .contact-form-card h2 { font-family: var(--font-display), sans-serif; font-size: 2rem; font-weight: 600; }
+.contact-submit { border-radius: .3rem .9rem .3rem .9rem; }
+
+.auth-story-panel {
+  border: 1px solid var(--brand-river);
+  border-radius: .35rem 3.2rem .35rem 3.2rem;
+  background: var(--brand-deep) url("/hireheaven-pathwork.svg") 114% 80% / 35rem auto no-repeat;
+  box-shadow: 8px 8px 0 var(--brand-marigold);
+  color: #fff8ed;
+}
+.auth-story-masthead { color: rgb(255 248 237 / 72%); }
+.auth-story-monogram { border-color: var(--brand-marigold); color: var(--brand-marigold); }
+.auth-story-note { color: var(--brand-marigold); }
+.auth-story-copy h2 { font-family: var(--font-display), sans-serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 600; letter-spacing: -.025em; line-height: .87; }
+.auth-story-copy h2 em { color: var(--brand-marigold); }
+.auth-story-copy p, .auth-story-signoff { color: rgb(255 248 237 / 74%); }
+.auth-story-rule { background: var(--brand-vermilion); }
+.auth-story-signoff svg { color: var(--brand-marigold); }
+.auth-story-portrait span { border-color: var(--brand-vermilion); border-radius: .2rem .75rem .2rem .75rem; background: var(--brand-marigold); color: var(--brand-deep); }
+.auth-form-shell > div:first-child h1 { font-family: var(--font-display), sans-serif; font-size: clamp(3rem, 5vw, 4rem); font-weight: 600; line-height: .9; }
+.auth-form-panel { border-radius: .3rem 1.5rem .3rem 1.5rem; background: var(--card); box-shadow: 5px 6px 0 color-mix(in srgb, var(--brand-river) 24%, transparent); }
+.auth-form-panel [data-slot="input"], .auth-form-panel input, .auth-form-panel select { border-radius: .3rem .85rem .3rem .85rem; }
+
+.dark body { background-image: linear-gradient(rgb(120 169 150 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(120 169 150 / 4%) 1px, transparent 1px); }
+.dark .hero-shell { background: linear-gradient(113deg, color-mix(in srgb, var(--secondary) 45%, var(--background)), var(--background) 64%); }
+.dark .hero-art-panel { background-color: #17352f; }
+.dark .contact-details-card, .dark .auth-story-panel, .dark .home-audience, .dark .about-cta { color: #fff8ed; }
+
+@media (max-width: 900px) {
+  .hero-title { font-size: clamp(4rem, 10vw, 6.4rem); }
+  .home-journey-grid { gap: 1.5rem; }
+  .plans-page .workspace-pricing .workspace-card:nth-child(2) { transform: none; }
+}
+@media (max-width: 720px) {
+  .hero-shell::before { top: 30%; right: -12rem; width: 38rem; height: 32rem; opacity: .4; }
+  .hero-grid { gap: 2.6rem; }
+  .hero-title { max-width: 10ch; font-size: clamp(4rem, 16vw, 6.5rem); }
+  .hero-art-panel { min-height: 24rem; border-radius: .3rem 3rem .3rem 2rem; }
+  .talent-character { max-width: 100%; max-height: 22rem; }
+  .floating-card { max-width: 11.5rem; padding: .55rem .65rem; }
+  .hero-art-note { max-width: 47%; }
+  .company-orbit-section { background: transparent; }
+  .home-journey-grid { grid-template-columns: 1fr; gap: .5rem; padding-top: 1rem; }
+  .home-journey-grid::before { top: 0; right: auto; bottom: 1.2rem; left: .45rem; width: 2px; height: auto; background: linear-gradient(var(--brand-vermilion), var(--brand-marigold), var(--brand-river)); }
+  .home-journey-card { min-height: 0; padding: .8rem .2rem 1.5rem 1.8rem; border-top: 0; }
+  .home-journey-card::after { top: .85rem; left: 0; }
+  .home-journey-icon { display: none; }
+  .home-journey-kicker { margin-top: 0; }
+  .about-journey-grid { grid-template-columns: 1fr; gap: .6rem; padding-top: .8rem; }
+  .about-journey-grid::before { top: 0; right: auto; bottom: 1rem; left: .35rem; width: 2px; height: auto; background: linear-gradient(var(--brand-vermilion), var(--brand-marigold), var(--brand-river)); }
+  .about-journey-card { min-height: 0; padding: .8rem 0 1.2rem 1.8rem; border-top: 0; }
+  .about-journey-card::before { top: .9rem; left: 0; }
+  .about-cta { grid-template-columns: 1fr; }
+  .about-cta-character { display: none; }
+  .plans-page .workspace-heading { padding: 2rem 0; }
+  .plans-page .workspace-heading h1 { font-size: clamp(3.8rem, 16vw, 5rem); }
+  .auth-story-panel { min-height: 19rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art-panel, .talent-character, .guide-orbit, .company-orbit-stop, .company-orbit-track { animation: none !important; }
 }

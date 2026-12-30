@@ -12,10 +12,10 @@ export default function AuthStoryPanel({ mode }: AuthStoryPanelProps) {
     <aside className="auth-story-panel" aria-label="A note from HireHeaven">
       <div className="auth-story-masthead">
         <span className="auth-story-monogram" aria-hidden="true">H</span>
-        <span>THE HIREHEAVEN JOURNAL</span>
+        <span>THE WORK MAP</span>
       </div>
       <div className="auth-story-copy">
-        <span className="auth-story-note"><Sparkles size={14} /> A note for the road ahead</span>
+        <span className="auth-story-note"><Sparkles size={14} /> Take a breath. Find your bearings.</span>
         <h2>{isJoin ? <>A new chapter can start <em>right here.</em></> : <>Your next move should feel <em>like yours.</em></>}</h2>
         <p>{isJoin
           ? "Bring your story, your ambition, and your own definition of good work. We’ll help with the next step."
@@ -23,14 +23,14 @@ export default function AuthStoryPanel({ mode }: AuthStoryPanelProps) {
       </div>
       <div className="auth-story-signoff">
         <span className="auth-story-rule" aria-hidden="true" />
-        <span>PEOPLE FIRST, ALWAYS</span>
+        <span>NO PERFECT ROUTE REQUIRED</span>
         <ArrowUpRight size={17} aria-hidden="true" />
       </div>
       <div className="auth-story-portrait" aria-hidden="true">
         <Image src="/trissy-anime.webp" alt="" width={300} height={450} priority />
         <span>For whatever comes next</span>
       </div>
-      <span className="auth-story-index" aria-hidden="true">HH / 2026</span>
+      <span className="auth-story-index" aria-hidden="true">HH · WORK MAP</span>
     </aside>
   );
 }

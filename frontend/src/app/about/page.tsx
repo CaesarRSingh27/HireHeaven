@@ -37,10 +37,10 @@ const About = () => (
   <main className="about-page">
     <section className="about-hero">
       <div className="about-hero-copy">
-        <span className="about-eyebrow"><Sparkles size={15} /> A Better Way To Connect</span>
-        <h1>A career is personal. The search should be <em className="page-title-highlight">too.</em></h1>
+        <span className="about-eyebrow"><Sparkles size={15} /> Why HireHeaven exists</span>
+        <h1>People aren’t keywords. A good match takes <em className="page-title-highlight">more care.</em></h1>
         <p>
-          HireHeaven makes room for the whole story: the work you want to do, the people you want beside you, and the life around it.
+          A search for work has a life around it. HireHeaven is built to make room for both.
         </p>
         <div className="about-hero-actions">
           <Link href="/jobs">
@@ -80,7 +80,7 @@ const About = () => (
     <section className="about-story" aria-labelledby="about-story-title">
       <div className="about-story-heading">
         <span className="about-eyebrow"><span className="about-eyebrow-dot" /> Our Mission</span>
-        <h2 id="about-story-title">Less noise.<br /><span>More possibility.</span></h2>
+        <h2 id="about-story-title">A wider view.<br /><span>A better next turn.</span></h2>
         <div className="about-story-aside">
           <p>Better tools. More human connections. Room to grow.</p>
           <Image src="/genshin-anime.webp" width={200} height={225} alt="Genshin welcoming visitors toward new possibilities" />
@@ -88,10 +88,10 @@ const About = () => (
       </div>
       <div className="about-story-copy">
         <p className="about-story-lead">
-          Finding your next role—or the right person—should feel full of possibility, not buried in tabs and guesswork.
+          Finding work—or finding someone good—takes more than another list of keywords.
         </p>
         <p>
-          HireHeaven brings opportunities, useful career tools, and people together in one considered space—so you can show your strengths, find a better fit, and move forward on your terms.
+          We bring roles, practical career tools, and real people into one place. Start with what you know, stay curious about what might fit, and make the next move on your terms.
         </p>
       </div>
     </section>
@@ -99,8 +99,8 @@ const About = () => (
     <section className="about-journey" aria-labelledby="about-journey-title">
       <MotionReveal className="about-section-heading">
           <span className="about-eyebrow"><Compass size={15} /> The HireHeaven Experience</span>
-          <h2 id="about-journey-title">Three thoughtful steps to <em>what’s next.</em></h2>
-          <p>From first search to a confident next move, we make the journey feel clear and human.</p>
+          <h2 id="about-journey-title">A few useful turns to <em>what’s next.</em></h2>
+          <p>Explore, tell your story, and make a move that feels like your own.</p>
       </MotionReveal>
       <div className="about-journey-grid">
           {journey.map(({ icon: Icon, title, text, action, href }, index) => (

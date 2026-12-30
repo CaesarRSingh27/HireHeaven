@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Caveat, Manrope, Space_Grotesk } from "next/font/google";
+import { Barlow_Condensed, Caveat, Manrope } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -15,9 +15,10 @@ export const metadata: Metadata = {
 };
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
-const spaceGrotesk = Space_Grotesk({
+const wayfinderDisplay = Barlow_Condensed({
   subsets: ["latin"],
   variable: "--font-display",
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-handwriting", display: "swap" });
@@ -29,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${manrope.variable} ${spaceGrotesk.variable} ${caveat.variable}`}>
+      <body className={`${manrope.variable} ${wayfinderDisplay.variable} ${caveat.variable}`}>
         <ClerkAuthProvider>
           <AppProvider>
             <ThemeProvider

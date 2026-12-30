@@ -1,4 +1,4 @@
-import { ArrowRight, BriefcaseBusiness, Check, Compass, Search, Sparkles } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Check, Compass, MapPin, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -20,18 +20,18 @@ function TalentIllustration() {
         />
 
         <div className="hero-art-note" aria-hidden="true">
-          <span>Meet Mikasa</span>
-          <strong>Your Career Guide</strong>
+          <span>Start anywhere</span>
+          <strong>The route is yours</strong>
           <i />
         </div>
 
         <div className="floating-card floating-card-match">
           <div className="floating-icon"><Check size={18} /></div>
-          <div><strong>Great match</strong><span>Your next role is out there</span></div>
+          <div><strong>One good lead</strong><span>Can change the whole route</span></div>
         </div>
         <div className="floating-card floating-card-role">
           <div className="floating-icon"><BriefcaseBusiness size={18} /></div>
-          <div><strong>Fresh opportunities</strong><span>Made for your next chapter</span></div>
+          <div><strong>Take the next turn</strong><span>Leave the rest of the map open</span></div>
         </div>
         <span className="guide-spark guide-spark-one" aria-hidden="true">✦</span>
         <span className="guide-spark guide-spark-two" aria-hidden="true">✦</span>
@@ -45,16 +45,17 @@ const Hero = () => (
     <div className="hero-grid">
       <div className="hero-copy">
         <div className="hero-kicker">
-          <span className="hero-kicker-mark"><Sparkles size={13} /></span>
-          Find work that moves you forward
+          <span className="hero-kicker-mark"><MapPin size={13} /></span>
+          The HireHeaven wayfinder
         </div>
         <h1 className="hero-title">
           <span className="hero-title-line"><span>Good work</span> <span>finds</span></span>
           <span className="hero-title-accent"><span>its people.</span></span>
         </h1>
         <p className="hero-description">
-          A job is one line in a much bigger story. Find work that fits how you
-          want to live, people you want to work with, and room to grow.
+          Some people start with a role. Others start with a question, a skill,
+          or a message from a friend. Find one useful lead and let the rest of
+          the map unfold.
         </p>
 
         <div className="hero-actions">
@@ -77,8 +78,8 @@ const Hero = () => (
           <span className="hero-proof-item"><Check size={15} /> AI career tools</span>
         </div>
         <div className="hero-colophon">
-          <span>FIELD NOTE / 01</span>
-          <span>Good work grows from good connections.</span>
+          <span>YOUR STARTING POINT</span>
+          <span>Built for wherever your work takes you.</span>
         </div>
       </div>
 
