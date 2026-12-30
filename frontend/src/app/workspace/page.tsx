@@ -25,7 +25,7 @@ export default function WorkspacePage() {
     if (user) void load();
   }, [user?.user_id]);
   return (
-    <main className="workspace-page">
+    <main className="workspace-page dashboard-page">
       <header className="workspace-heading">
         <span className="workspace-kicker">Your next chapter</span>
         <h1>

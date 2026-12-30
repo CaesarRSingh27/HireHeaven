@@ -28,8 +28,8 @@ const Home = () => {
       <section className="home-journey" aria-labelledby="home-journey-title">
         <MotionReveal className="home-section-heading">
           <span className="about-eyebrow"><Sparkles size={15} /> Your Next Chapter Starts Here</span>
-          <h2 id="home-journey-title">Make your next move <em>matter.</em></h2>
-          <p>From the first search to a confident next step, find the tools and support to move your career forward.</p>
+          <h2 id="home-journey-title">A next move, <em>your way.</em></h2>
+          <p>Browse with a little more clarity, tell your story with care, and choose a direction that makes sense for you.</p>
         </MotionReveal>
         <div className="home-journey-grid">
           {journeySteps.map(({ label, icon: Icon, title, text, action, href }) => (

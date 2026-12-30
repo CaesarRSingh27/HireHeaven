@@ -2413,3 +2413,566 @@ label,
 .response-overdue { color: #a54c22; background: color-mix(in srgb, #ff9c6e 18%, transparent); }
 .application-response-age { opacity: .72; }
 @media (max-width: 640px) { .admin-section-heading, .admin-review-row { flex-direction: column; } .admin-row-actions { width: 100%; flex-basis: auto; } }
+
+/* HireHeaven's editorial system. The app keeps its ink and violet palette, while each route gets its own page rhythm. */
+:root {
+  --journal-paper: oklch(0.982 0.012 88);
+  --journal-rule: color-mix(in oklch, var(--foreground) 15%, transparent);
+  --journal-ink-soft: color-mix(in oklch, var(--foreground) 84%, var(--muted-foreground));
+}
+
+.dark {
+  --journal-paper: oklch(0.18 0.028 271);
+  --journal-rule: color-mix(in oklch, var(--foreground) 16%, transparent);
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(ellipse at 12% 4%, color-mix(in oklch, var(--primary) 7%, transparent), transparent 34rem),
+      radial-gradient(ellipse at 89% 21%, color-mix(in oklch, var(--accent) 20%, transparent), transparent 30rem);
+  }
+
+  h1, h2, h3, h4, h5, h6 { text-transform: none; }
+}
+
+[data-slot="button"] {
+  border-radius: .68rem;
+  box-shadow: 2px 2px 0 color-mix(in oklch, var(--foreground) 62%, transparent);
+  text-transform: none;
+}
+[data-slot="button"]:not(:disabled):hover { box-shadow: 3px 4px 0 color-mix(in oklch, var(--foreground) 62%, transparent); }
+[data-slot="card"] {
+  border: 1px solid color-mix(in oklch, var(--foreground) 25%, var(--border));
+  border-radius: 1.05rem;
+  box-shadow: 0 12px 28px color-mix(in oklch, var(--foreground) 7%, transparent);
+}
+[data-slot="card"]:hover { box-shadow: 0 16px 34px color-mix(in oklch, var(--foreground) 11%, transparent); }
+
+.site-header {
+  border-bottom: 1px solid var(--journal-rule);
+  background: color-mix(in oklch, var(--background) 93%, transparent);
+  backdrop-filter: blur(16px) saturate(1.12);
+}
+.site-nav { min-height: 4.85rem; }
+.site-nav-link { position: relative; border-radius: .4rem; }
+.site-nav-link:hover, .site-nav-link.is-active { background: transparent; color: var(--foreground); }
+.site-nav-link.is-active::after {
+  position: absolute;
+  right: .95rem;
+  bottom: .34rem;
+  left: .95rem;
+  height: 2px;
+  background: var(--primary);
+  content: "";
+}
+.site-brand-wordmark { letter-spacing: -.065em; }
+.site-brand:hover .site-brand-wordmark { filter: none; }
+
+.hero-shell {
+  background:
+    radial-gradient(ellipse at 78% 48%, color-mix(in oklch, var(--primary) 10%, transparent), transparent 36rem),
+    linear-gradient(128deg, color-mix(in oklch, var(--secondary) 31%, var(--background)), var(--background) 62%);
+}
+.hero-shell::before {
+  top: 3rem;
+  right: -2rem;
+  width: min(49vw, 46rem);
+  height: min(56vw, 38rem);
+  border: 0;
+  border-radius: 0;
+  background: url("/hireheaven-pathwork.svg") center / contain no-repeat;
+  opacity: .62;
+  transform: rotate(-6deg);
+}
+.hero-shell::after { content: none; }
+.hero-grid {
+  position: relative;
+  max-width: 82rem;
+  padding-top: clamp(4.4rem, 8vw, 7rem);
+  padding-bottom: clamp(4.5rem, 7vw, 6.7rem);
+}
+.hero-kicker {
+  padding: .45rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted-foreground);
+  font-size: .7rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.hero-kicker-mark { width: 1.85rem; height: 1.85rem; border-radius: .55rem; }
+.hero-title {
+  max-width: 13ch;
+  margin-top: 1.25rem;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(3.4rem, 7vw, 6.2rem);
+  font-weight: 600;
+  line-height: .96;
+  letter-spacing: -.065em;
+}
+.hero-title-accent { padding-left: .05em; color: var(--primary); font-size: 1.1em; }
+.hero-description { max-width: 32rem; font-size: clamp(1rem, 1.35vw, 1.14rem); line-height: 1.85; }
+.hero-actions { margin-top: 1.7rem; }
+.hero-actions [data-slot="button"] { min-height: 3rem; }
+.hero-proof { gap: .75rem 1.2rem; font-size: .78rem; }
+.hero-proof-item { color: var(--journal-ink-soft); }
+.hero-colophon {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1.55rem;
+  padding-top: .7rem;
+  border-top: 1px solid var(--journal-rule);
+  color: var(--muted-foreground);
+  font-size: .76rem;
+}
+.hero-colophon span:first-child { color: var(--primary); font-size: .62rem; font-weight: 800; letter-spacing: .14em; white-space: nowrap; }
+.hero-colophon span:last-child { font-family: var(--font-handwriting), cursive; font-size: 1.12rem; }
+.hero-art-panel {
+  min-height: 31rem;
+  border: 1px solid color-mix(in oklch, var(--foreground) 33%, transparent);
+  border-radius: 1.1rem 1.1rem 5.5rem 1.1rem;
+  box-shadow: 0 18px 50px color-mix(in oklch, var(--foreground) 11%, transparent);
+}
+.hero-art-panel::before { width: 22rem; height: 22rem; border-style: dashed; }
+.hero-art-note { border-radius: .55rem; transform: rotate(-2deg); }
+
+.company-orbit-section {
+  width: min(100% - 3rem, 82rem);
+  margin-top: .25rem;
+  margin-bottom: clamp(3rem, 7vw, 5.8rem);
+  padding: clamp(1.2rem, 2.8vw, 2.15rem) 0;
+  border: 0;
+  border-block: 1px solid var(--journal-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.company-orbit-copy h2 {
+  max-width: 11ch;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(2.15rem, 3.5vw, 3.25rem);
+  font-weight: 500;
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+.company-orbit-copy h2 em { font-size: 1.07em; }
+.company-orbit-copy p { font-size: .92rem; line-height: 1.75; }
+.company-orbit { background: transparent; }
+.company-orbit-core { box-shadow: 0 0 0 .45rem color-mix(in oklch, var(--primary) 5%, transparent); }
+
+.home-journey, .home-audience {
+  width: min(100% - 3rem, 82rem);
+  margin-inline: auto;
+}
+.home-journey { padding: clamp(1.2rem, 3vw, 2rem) 0 clamp(4.4rem, 8vw, 7rem); }
+.home-section-heading { max-width: 48rem; margin-bottom: 2.7rem; text-align: left; }
+.home-section-heading h2 {
+  max-width: 15ch;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(2.65rem, 5vw, 4.4rem);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.06em;
+}
+.home-section-heading > p { max-width: 37rem; margin: 1rem 0 0; line-height: 1.8; }
+.about-eyebrow {
+  padding: .35rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--primary);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.home-journey-grid { gap: clamp(1rem, 3vw, 2.6rem); }
+.home-journey-card {
+  min-height: 17rem;
+  padding: 1.25rem .15rem 1.1rem;
+  border: 0;
+  border-top: 1px solid var(--journal-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.home-journey-card::before {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 3.4rem;
+  height: 2px;
+  background: var(--journey-accent, var(--primary));
+  content: "";
+}
+.home-journey-card:nth-child(2) { --journey-accent: #c56b49; }
+.home-journey-card:nth-child(3) { --journey-accent: #348b77; }
+.home-journey-top { justify-content: flex-start; }
+.home-journey-icon { width: 2.4rem; height: 2.4rem; border-radius: .68rem; color: var(--journey-accent, var(--primary)); background: color-mix(in oklch, var(--journey-accent, var(--primary)) 10%, var(--card)); }
+.home-journey-kicker { margin-top: 1.3rem; color: var(--journey-accent, var(--primary)); font-size: .62rem; letter-spacing: .15em; }
+.home-journey-card h3 { margin-top: .55rem; font-family: "Iowan Old Style", Georgia, serif; font-size: clamp(1.4rem, 1.8vw, 1.7rem); font-weight: 600; letter-spacing: -.04em; }
+.home-journey-card p { line-height: 1.75; }
+.home-journey-action { margin-top: auto; color: var(--foreground); }
+.home-journey-card.motion-card-visible:hover { transform: translateY(-4px); box-shadow: none; }
+
+.career-section, .resume-section { width: min(100% - 3rem, 82rem); margin-inline: auto; }
+.career-feature-shell, .resume-feature-shell {
+  border-radius: .75rem 2.4rem .75rem 2.4rem;
+  box-shadow: 0 18px 54px color-mix(in oklch, var(--foreground) 9%, transparent);
+}
+.career-feature-art, .resume-preview-stage { border-radius: .7rem 1.8rem .7rem 1.8rem; }
+.feature-display-title { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-weight: 600; letter-spacing: -.055em; }
+.career-path-steps > div { border-radius: .35rem; background: color-mix(in oklch, var(--card) 84%, transparent); }
+
+.home-audience {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(15rem, .9fr);
+  align-items: center;
+  gap: 2rem;
+  margin-top: clamp(1rem, 4vw, 3rem);
+  margin-bottom: clamp(4rem, 8vw, 7rem);
+  padding: clamp(1.8rem, 4.5vw, 4rem);
+  border: 1px solid var(--journal-rule);
+  border-radius: .6rem 2.5rem .6rem 2.5rem;
+  background: linear-gradient(115deg, color-mix(in oklch, var(--secondary) 42%, var(--card)), color-mix(in oklch, var(--accent) 22%, var(--card)));
+  box-shadow: 0 18px 50px color-mix(in oklch, var(--foreground) 8%, transparent);
+}
+.home-audience h2 {
+  max-width: 16ch;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.home-audience-highlights span { border-radius: .3rem; background: color-mix(in oklch, var(--card) 80%, transparent); }
+.home-audience-illustration { width: 12rem; box-shadow: none; border-style: dashed; }
+
+.about-page { padding-top: clamp(1.5rem, 4vw, 3.4rem); }
+.about-hero-copy h1, .about-story-heading h2, .about-section-heading h2, .about-cta h2 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+.about-hero-copy h1 { max-width: 13ch; font-size: clamp(3rem, 5.4vw, 5.25rem); line-height: .99; }
+.about-photo-frame {
+  border: 0;
+  border-radius: .5rem 2.2rem .5rem 2.2rem;
+  box-shadow: 0 20px 55px color-mix(in oklch, var(--foreground) 14%, transparent);
+}
+.about-stamp { top: -.7rem; right: -.7rem; width: 5.8rem; height: 5.8rem; border-width: 1px; box-shadow: 0 8px 25px color-mix(in oklch, var(--foreground) 10%, transparent); }
+.about-story {
+  border: 0;
+  border-block: 1px solid var(--journal-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.about-story-heading h2 span { display: inline-block; transform: rotate(-3deg); }
+.about-journey-card {
+  min-height: 17rem;
+  padding: 1.25rem .1rem;
+  border: 0;
+  border-top: 1px solid var(--journal-rule);
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+.about-journey-card::before { left: 0; width: 3rem; height: 2px; }
+.about-journey-top > svg { border-radius: .45rem; }
+.about-journey-copy { margin-top: 1.2rem; }
+.about-journey-grid .about-journey-card h3 { font-family: "Iowan Old Style", Georgia, serif; font-size: 1.52rem; font-weight: 600; }
+.about-journey-action { border-top-style: dotted; }
+.about-journey-card.motion-card-visible:hover { transform: translateY(-4px); box-shadow: none; }
+.about-value-card { border-width: 1px; border-radius: .55rem 1.4rem .55rem 1.4rem; box-shadow: 0 12px 32px color-mix(in oklch, var(--foreground) 8%, transparent); }
+.about-value-card h3 { font-family: "Iowan Old Style", Georgia, serif; font-size: 1.52rem; font-weight: 600; }
+.about-cta {
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 11rem) auto;
+  border: 0;
+  border-radius: .5rem 2rem .5rem 2rem;
+  background: linear-gradient(116deg, color-mix(in oklch, var(--secondary) 60%, var(--card)), color-mix(in oklch, var(--primary) 13%, var(--card)));
+  box-shadow: 0 18px 50px color-mix(in oklch, var(--foreground) 9%, transparent);
+}
+.about-cta-orbit { border-style: dashed; }
+
+.jobs-page { background: transparent; }
+.jobs-page > .max-w-7xl {
+  width: min(100% - 3rem, 82rem);
+  max-width: none;
+  padding: clamp(2rem, 5vw, 4.5rem) 0 5rem;
+}
+.jobs-page h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: clamp(2.6rem, 4.5vw, 4.1rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+.jobs-character-guide {
+  min-height: 15rem;
+  margin-block: 2rem 2.5rem;
+  padding: 1rem clamp(1rem, 3vw, 2.3rem);
+  border: 1px solid color-mix(in oklch, var(--primary) 24%, var(--border));
+  border-left: 3px solid var(--primary);
+  border-radius: .4rem 1.3rem .4rem 1.3rem;
+  background: color-mix(in oklch, var(--secondary) 24%, var(--card)) url("/hireheaven-pathwork.svg") right -8rem center / 31rem auto no-repeat;
+  box-shadow: 0 15px 38px color-mix(in oklch, var(--foreground) 7%, transparent);
+}
+.jobs-character-copy h2 { font-family: "Iowan Old Style", Georgia, serif; font-weight: 500; font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -.05em; }
+.jobs-character-art img { filter: drop-shadow(0 12px 18px color-mix(in oklch, var(--foreground) 12%, transparent)); }
+.jobs-guide-link { text-underline-offset: .25em; }
+.jobs-page [data-slot="card"] { background: color-mix(in oklch, var(--card) 91%, var(--background)); }
+.jobs-page .workspace-pagination { padding-top: 1.5rem; border-top: 1px solid var(--journal-rule); }
+
+.plans-page .workspace-heading {
+  position: relative;
+  max-width: none;
+  margin: 1rem 0 clamp(2.2rem, 5vw, 4rem);
+  padding: clamp(1.8rem, 4.8vw, 3.8rem) clamp(1.3rem, 4vw, 3.1rem);
+  border: 1px solid var(--journal-rule);
+  border-radius: .45rem 2rem .45rem 2rem;
+  background: linear-gradient(110deg, color-mix(in oklch, var(--secondary) 40%, var(--card)), color-mix(in oklch, var(--accent) 16%, var(--card)));
+}
+.plans-page .workspace-heading::after {
+  position: absolute;
+  top: 15%;
+  right: 5%;
+  width: min(22vw, 15rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in oklch, var(--primary) 22%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.1rem color-mix(in oklch, var(--primary) 4%, transparent), 0 0 0 2.2rem color-mix(in oklch, var(--primary) 3%, transparent);
+  content: "";
+  pointer-events: none;
+}
+.plans-page .workspace-heading h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 14ch;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: clamp(2.8rem, 5.7vw, 5rem);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.06em;
+}
+.plans-page .workspace-heading p, .plans-page .workspace-heading a { position: relative; z-index: 1; }
+.plans-page .workspace-pricing .workspace-card {
+  min-height: 31rem;
+  border: 1px solid var(--journal-rule);
+  border-radius: .45rem 1.45rem .45rem 1.45rem;
+  background: color-mix(in oklch, var(--card) 91%, var(--background));
+  box-shadow: 0 14px 36px color-mix(in oklch, var(--foreground) 7%, transparent);
+}
+.plans-page .workspace-pricing .workspace-card:nth-child(2) {
+  background: linear-gradient(155deg, color-mix(in oklch, var(--secondary) 65%, var(--card)), var(--card) 70%);
+  border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+}
+.plans-page .workspace-pricing .workspace-card h2 { font-family: "Iowan Old Style", Georgia, serif; font-size: 1.8rem; font-weight: 600; }
+.plans-page .workspace-price { font-size: clamp(2.5rem, 4vw, 3.4rem); font-weight: 700; }
+.plans-page .workspace-pricing ul { padding-left: 1rem; list-style: none; }
+.plans-page .workspace-pricing li { position: relative; margin-block: .4rem; padding-left: .2rem; }
+.plans-page .workspace-pricing li::before { position: absolute; left: -1rem; color: var(--primary); content: "—"; }
+
+.workspace-page:not(.plans-page) { max-width: 82rem; padding-top: clamp(2rem, 4vw, 3.7rem); }
+.workspace-page:not(.plans-page) .workspace-heading {
+  max-width: none;
+  margin: 0 0 2.1rem;
+  padding: 0 0 1.5rem;
+  border-bottom: 1px solid var(--journal-rule);
+}
+.workspace-page:not(.plans-page) .workspace-heading h1 {
+  max-width: 16ch;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.7rem, 5vw, 4.5rem);
+  letter-spacing: -.06em;
+  line-height: .99;
+}
+.workspace-page:not(.plans-page) .workspace-card {
+  border: 1px solid var(--journal-rule);
+  border-radius: .55rem 1.35rem .55rem 1.35rem;
+  box-shadow: 0 12px 30px color-mix(in oklch, var(--foreground) 6%, transparent);
+}
+.workspace-page:not(.plans-page) .workspace-summary > div {
+  border-radius: .45rem;
+  background: color-mix(in oklch, var(--card) 80%, var(--secondary));
+}
+.workspace-page:not(.plans-page) .workspace-tabs { width: fit-content; gap: .35rem; padding: .3rem; border: 1px solid var(--journal-rule); border-radius: .7rem; background: color-mix(in oklch, var(--card) 84%, var(--background)); }
+.workspace-page:not(.plans-page) .workspace-tabs button { border-radius: .45rem; box-shadow: none; }
+.workspace-page:not(.plans-page) .workspace-tabs [aria-selected="true"] { box-shadow: 0 2px 8px color-mix(in oklch, var(--primary) 18%, transparent); }
+.workspace-page:not(.plans-page) .admin-section-heading { padding-bottom: .8rem; border-bottom: 1px solid var(--journal-rule); }
+.workspace-page:not(.plans-page) .admin-section { margin-block: 1rem; }
+
+.contact-page { padding-top: clamp(2.7rem, 6vw, 5rem); }
+.contact-heading h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: clamp(2.9rem, 5.5vw, 4.8rem);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: .98;
+}
+.contact-heading-rule { width: 3.8rem; height: 2px; border-radius: 0; }
+.contact-details-card, .contact-form-card {
+  border: 1px solid var(--journal-rule);
+  border-radius: .55rem 1.6rem .55rem 1.6rem;
+  box-shadow: 0 16px 42px color-mix(in oklch, var(--foreground) 8%, transparent);
+}
+.contact-details-card { background: linear-gradient(145deg, color-mix(in oklch, var(--secondary) 55%, var(--card)), var(--card) 80%); }
+.contact-card-heading h2, .contact-form-card h2 { font-family: "Iowan Old Style", Georgia, serif; font-weight: 500; letter-spacing: -.045em; }
+.contact-detail-row { border-bottom: 1px solid transparent; border-radius: .4rem; }
+.contact-detail-row:hover { transform: translateX(4px); background: color-mix(in oklch, var(--card) 70%, transparent); }
+.contact-icon { border-radius: .55rem; }
+.contact-submit { border-radius: .55rem; box-shadow: 2px 2px 0 color-mix(in oklch, var(--foreground) 62%, transparent); }
+
+.auth-page {
+  min-height: calc(100vh - 5rem);
+  display: grid;
+  align-items: center;
+  padding: clamp(1.6rem, 5vw, 4rem) clamp(1rem, 4vw, 3.6rem);
+}
+.auth-page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(22rem, .95fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  width: min(100%, 76rem);
+  margin: 0 auto;
+}
+.auth-story-panel {
+  position: relative;
+  display: flex;
+  min-height: 36rem;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  border: 1px solid var(--journal-rule);
+  border-radius: .55rem 2.2rem .55rem 2.2rem;
+  background:
+    url("/hireheaven-pathwork.svg") right -8rem bottom -1rem / 32rem auto no-repeat,
+    linear-gradient(145deg, color-mix(in oklch, var(--secondary) 50%, var(--card)), color-mix(in oklch, var(--accent) 18%, var(--card)));
+  box-shadow: 0 18px 48px color-mix(in oklch, var(--foreground) 9%, transparent);
+}
+.auth-story-masthead { display: flex; align-items: center; gap: .65rem; color: var(--muted-foreground); font-size: .62rem; font-weight: 800; letter-spacing: .14em; }
+.auth-story-monogram { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; border: 1px solid color-mix(in oklch, var(--primary) 35%, transparent); border-radius: 50%; color: var(--primary); font-family: "Iowan Old Style", Georgia, serif; font-size: 1.45rem; font-style: italic; }
+.auth-story-copy { position: relative; z-index: 1; max-width: 28rem; margin-top: clamp(3rem, 7vw, 6rem); }
+.auth-story-note { display: inline-flex; align-items: center; gap: .45rem; color: var(--primary); font-size: .68rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.auth-story-copy h2 { margin: .85rem 0 1rem; font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: clamp(2.5rem, 4.5vw, 4.4rem); font-weight: 500; line-height: .98; letter-spacing: -.06em; }
+.auth-story-copy h2 em { color: var(--primary); font-family: var(--font-handwriting), cursive; font-size: 1.08em; font-style: normal; font-weight: 700; }
+.auth-story-copy p { max-width: 25rem; color: var(--muted-foreground); font-size: .98rem; line-height: 1.8; }
+.auth-story-signoff { position: relative; z-index: 2; display: flex; align-items: center; gap: .65rem; width: min(100%, 21rem); margin-top: auto; padding-top: 1.2rem; color: var(--muted-foreground); font-size: .61rem; font-weight: 800; letter-spacing: .13em; }
+.auth-story-rule { width: 2.3rem; height: 1px; background: var(--primary); }
+.auth-story-signoff svg { margin-left: auto; color: var(--primary); }
+.auth-story-portrait { position: absolute; right: .4rem; bottom: -1.3rem; width: clamp(8rem, 17vw, 13rem); height: 19rem; display: grid; align-items: end; justify-items: center; pointer-events: none; }
+.auth-story-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 12px 14px color-mix(in oklch, var(--foreground) 14%, transparent)); }
+.auth-story-portrait span { position: absolute; right: 53%; bottom: 3.6rem; width: 9rem; padding: .55rem .7rem; border: 1px solid color-mix(in oklch, var(--primary) 25%, var(--border)); border-radius: .3rem; background: var(--card); color: var(--foreground); font-family: var(--font-handwriting), cursive; font-size: .95rem; transform: rotate(-4deg); }
+.auth-story-index { position: absolute; right: 1rem; top: 1rem; color: color-mix(in oklch, var(--foreground) 40%, transparent); font-size: .55rem; font-weight: 800; letter-spacing: .15em; }
+.auth-form-column { display: flex; justify-content: center; min-width: 0; }
+.auth-form-shell { width: 100%; max-width: 29rem; }
+.auth-form-shell > div:first-child { margin-bottom: 1.35rem; text-align: left; }
+.auth-form-shell > div:first-child h1 { max-width: 13ch; margin-bottom: .55rem; font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: clamp(2.4rem, 4vw, 3.5rem); font-weight: 500; line-height: 1; letter-spacing: -.06em; }
+.auth-form-shell > div:first-child p { color: var(--muted-foreground); font-size: .94rem; }
+.auth-form-panel { padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid var(--journal-rule); border-radius: .5rem 1.5rem .5rem 1.5rem; background: color-mix(in oklch, var(--card) 84%, var(--background)); box-shadow: 0 18px 44px color-mix(in oklch, var(--foreground) 8%, transparent); }
+.auth-form-panel [data-slot="input"], .auth-form-panel input, .auth-form-panel select { border-radius: .5rem; }
+
+/* Small refinements from the browser preview. */
+.jobs-page .workspace-card.mb-6 {
+  margin-block: .8rem 2rem;
+  padding: .85rem 0;
+  border: 0;
+  border-block: 1px solid var(--journal-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.jobs-page .workspace-links { gap: .55rem; }
+.jobs-page .workspace-links button {
+  padding: .62rem .8rem;
+  border: 1px solid var(--journal-rule);
+  border-radius: .35rem;
+  background: color-mix(in oklch, var(--card) 70%, transparent);
+  color: var(--foreground);
+  box-shadow: none;
+}
+.jobs-page .workspace-links button:hover { border-color: color-mix(in oklch, var(--primary) 42%, var(--border)); background: color-mix(in oklch, var(--primary) 7%, var(--card)); }
+.jobs-page .workspace-links a { padding: .5rem .35rem; }
+.plans-page .workspace-heading::after {
+  top: 13%;
+  right: 3%;
+  width: min(34vw, 25rem);
+  height: 14rem;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: url("/hireheaven-pathwork.svg") center / contain no-repeat;
+  box-shadow: none;
+  opacity: .72;
+}
+.auth-story-copy { max-width: 19.5rem; }
+.auth-story-copy p { max-width: 19.5rem; }
+.motion-card.motion-card-visible:hover,
+.motion-card.motion-card-visible:nth-child(even):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px color-mix(in oklch, var(--foreground) 9%, transparent);
+}
+[data-slot="card"]:hover { transform: translateY(-3px); }
+.home-journey-card.motion-card-visible:hover,
+.about-journey-card.motion-card-visible:hover { transform: translateY(-4px); box-shadow: none; }
+
+.dark .hero-shell { background: radial-gradient(ellipse at 78% 48%, color-mix(in oklch, var(--primary) 13%, transparent), transparent 36rem), linear-gradient(128deg, color-mix(in oklch, var(--secondary) 25%, var(--background)), var(--background) 62%); }
+.dark .hero-shell::before, .dark .jobs-character-guide, .dark .auth-story-panel { opacity: .94; }
+.dark .about-cta, .dark .home-audience, .dark .plans-page .workspace-heading { background: linear-gradient(115deg, color-mix(in oklch, var(--secondary) 90%, var(--card)), color-mix(in oklch, var(--primary) 12%, var(--card))); }
+
+@media (max-width: 900px) {
+  .auth-page-layout { grid-template-columns: minmax(0, .8fr) minmax(21rem, 1fr); gap: 1.5rem; }
+  .auth-story-panel { min-height: 32rem; }
+  .home-journey-grid { gap: 1.4rem; }
+}
+@media (max-width: 720px) {
+  .hero-shell::before { right: -11rem; width: 35rem; opacity: .3; }
+  .hero-grid { grid-template-columns: 1fr; gap: 2.4rem; padding-inline: 1.25rem; }
+  .hero-copy { max-width: 39rem; }
+  .hero-title { font-size: clamp(3.35rem, 13vw, 5rem); }
+  .hero-art-panel { min-height: 25rem; border-radius: .7rem 1.5rem .7rem 1.5rem; }
+  .company-orbit-section { width: calc(100% - 2rem); }
+  .company-orbit-copy h2 { max-width: 15ch; margin-inline: auto; }
+  .home-journey, .home-audience, .career-section, .resume-section { width: calc(100% - 2rem); }
+  .home-section-heading { text-align: left; }
+  .home-journey-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .home-journey-card { min-height: auto; padding: 1.25rem .1rem 1.5rem; }
+  .home-audience { grid-template-columns: 1fr; }
+  .home-audience-side { justify-items: start; }
+  .home-audience-illustration { display: none; }
+  .about-hero-copy h1 { font-size: clamp(2.8rem, 11vw, 4rem); }
+  .about-journey-grid { grid-template-columns: 1fr; gap: .6rem; }
+  .about-journey-card { min-height: auto; padding-bottom: 1.5rem; }
+  .about-values-grid { grid-template-columns: 1fr; }
+  .about-cta { grid-template-columns: minmax(0, 1fr) auto; }
+  .about-cta-character { display: none; }
+  .jobs-page > .max-w-7xl { width: calc(100% - 2rem); padding-top: 2rem; }
+  .jobs-character-guide { min-height: 12rem; background-size: 24rem auto; }
+  .plans-page .workspace-heading::after { right: -1.5rem; width: 10rem; opacity: .4; }
+  .plans-page .workspace-pricing { grid-template-columns: 1fr; }
+  .plans-page .workspace-pricing .workspace-card { min-height: 0; }
+  .auth-page { padding: 1.2rem 1rem 3rem; }
+  .auth-page-layout { grid-template-columns: 1fr; gap: 1.4rem; }
+  .auth-story-panel { min-height: 17rem; padding: 1.25rem; border-radius: .5rem 1.3rem .5rem 1.3rem; }
+  .auth-story-copy { max-width: min(18rem, calc(100% - 6rem)); margin-top: 1.8rem; padding-bottom: 2.8rem; }
+  .auth-story-copy h2 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .auth-story-copy p { max-width: 20rem; font-size: .85rem; }
+  .auth-story-signoff { position: absolute; bottom: 1rem; left: 1.25rem; width: min(60%, 18rem); }
+  .auth-story-portrait { right: .2rem; bottom: -1rem; width: 7rem; height: 12rem; }
+  .auth-story-portrait span { right: 70%; bottom: 2.7rem; width: 7.4rem; font-size: .8rem; }
+  .auth-form-shell { max-width: 34rem; }
+  .auth-form-shell > div:first-child { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *, .hero-title-line > span, .hero-title-accent > span, .auth-story-portrait img { animation: none !important; }
+}

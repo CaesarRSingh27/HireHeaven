@@ -53,8 +53,8 @@ const Hero = () => (
           <span className="hero-title-accent"><span>its people.</span></span>
         </h1>
         <p className="hero-description">
-          Explore roles that fit your ambition, meet teams building what’s next,
-          and make your next career move with confidence.
+          A job is one line in a much bigger story. Find work that fits how you
+          want to live, people you want to work with, and room to grow.
         </p>
 
         <div className="hero-actions">
@@ -75,6 +75,10 @@ const Hero = () => (
           <span className="hero-proof-item"><Check size={15} /> Free to explore</span>
           <span className="hero-proof-item"><Check size={15} /> Built for people and teams</span>
           <span className="hero-proof-item"><Check size={15} /> AI career tools</span>
+        </div>
+        <div className="hero-colophon">
+          <span>FIELD NOTE / 01</span>
+          <span>Good work grows from good connections.</span>
         </div>
       </div>
 

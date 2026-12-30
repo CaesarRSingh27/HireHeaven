@@ -104,7 +104,7 @@ export default function SubscriptionPage() {
     }
   }
   return (
-    <main className="workspace-page">
+    <main className="workspace-page plans-page">
       <MotionReveal className="workspace-heading">
         <span className="workspace-kicker">A little more possibility</span>
         <h1>

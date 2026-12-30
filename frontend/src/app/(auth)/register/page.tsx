@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Loading from "@/components/loading";
 import SocialSignIn, { AuthDivider } from "@/components/auth/social-sign-in";
+import AuthStoryPanel from "@/components/auth/auth-story-panel";
 
 const RegisterPage = () => {
   const [name, setName] = useState("");
@@ -72,15 +73,18 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
+    <main className="auth-page">
+      <div className="auth-page-layout">
+        <AuthStoryPanel mode="join" />
+        <section className="auth-form-column">
+        <div className="w-full max-w-md auth-form-shell">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold mb-2">Join <em className="page-title-highlight">HireHeaven</em></h1>
           <p className="text-sm opacity-70">
             Create your account to start a new journey
           </p>
         </div>
-        <div className="border border-gray-400 rounded-2xl p-8 shadow-lg backdrop-blur-sm">
+        <div className="auth-form-panel border border-gray-400 rounded-2xl p-8 shadow-lg backdrop-blur-sm">
           <form onSubmit={submitHandler} className="space-y-5">
             <div className="space-y-2">
               <Label htmlFor="role" className="text-sm font-medium">
@@ -243,8 +247,10 @@ const RegisterPage = () => {
             </p>
           </div>
         </div>
+        </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 };
 

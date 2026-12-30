@@ -27,8 +27,8 @@ export default function ContactPage() {
     <main className="contact-page">
       <section className="contact-heading">
         <span className="about-eyebrow"><Sparkles size={15} /> We’re Here To Help</span>
-        <h1>Let’s Start A <em className="page-title-highlight">Conversation.</em></h1>
-        <p>Questions about your next move, your team, or HireHeaven? Send us a note and we’ll be glad to hear from you.</p>
+        <h1>Tell us what you’re <em className="page-title-highlight">working toward.</em></h1>
+        <p>Questions about your next move, your team, or HireHeaven? There’s a person on the other end, and we’d be glad to hear from you.</p>
         <span className="contact-heading-rule" aria-hidden="true" />
       </section>
 
