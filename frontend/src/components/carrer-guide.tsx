@@ -26,7 +26,10 @@ import { Button } from "./ui/button";
 import { Label } from "./ui/label";
 import { Input } from "./ui/input";
 import { utils_service } from "@/context/AppContext";
+import { errorMessage } from "@/lib/errors";
 import toast from "react-hot-toast";
+import MotionReveal from "@/components/motion-reveal";
+import FreehandUnderline from "@/components/freehand-underline";
 
 const CarrerGuide = () => {
   const [open, setOpen] = useState(false);
@@ -65,8 +68,8 @@ const CarrerGuide = () => {
 
       setResponse(data);
       toast.success("Career guidance generated");
-    } catch (error: any) {
-      toast.error(error.response.data.message);
+    } catch (error) {
+      toast.error(errorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -79,36 +82,36 @@ const CarrerGuide = () => {
     setOpen(false);
   };
   return (
-    <section id="career-guidance" className="max-w-7xl mx-auto px-4 py-16 tool-section career-section">
+    <MotionReveal as="section" id="career-guidance" className="max-w-7xl mx-auto px-4 py-16 tool-section career-section">
       <div className="career-feature-shell">
-        <div className="career-feature-art">
-          <Image
-            src="/mikasa-guide.png"
-            alt="Mikasa, your HireHeaven career guide"
-            fill
-            sizes="(max-width: 760px) 100vw, 45vw"
-            className="career-guide-portrait"
-          />
-          <div className="career-art-shade" />
-          <div className="career-art-sticker">
-            <Sparkles size={16} />
-            <span>YOUR NEXT CHAPTER</span>
+        <figure className="career-guide-figure layered-artwork">
+          <div className="career-feature-art">
+            <Image
+              src="/career-guide-collage.webp"
+              alt=""
+              fill
+              sizes="(max-width: 760px) 100vw, 45vw"
+              className="career-guide-backdrop"
+              aria-hidden="true"
+            />
+            <Image
+              src="/mikasa-guide.png"
+              alt="Portrait of Mikasa"
+              fill
+              sizes="(max-width: 760px) 100vw, 45vw"
+              className="career-guide-portrait"
+            />
           </div>
-          <div className="career-art-caption">
-            <span>CAREER GUIDE</span>
+          <figcaption>
             <strong>Mikasa</strong>
-            <p>Let’s turn what you know into where you could go.</p>
-          </div>
-          <div className="career-art-insight">
-            <span className="career-insight-icon"><Target size={17} /></span>
-            <span><b>Strengths to direction</b><small>A roadmap made around you</small></span>
-          </div>
-        </div>
+            <span>Career guide</span>
+          </figcaption>
+        </figure>
 
         <div className="career-feature-copy">
           <div className="feature-overline">THE CAREER COMPASS</div>
           <h2 className="feature-display-title">
-            Find a path that feels <em>like yours.</em>
+            Find a path that feels <em><FreehandUnderline>like yours.</FreehandUnderline></em>
           </h2>
           <p className="feature-lede">
             Turn your skills into a thoughtful next step. Mikasa helps you explore
@@ -340,7 +343,7 @@ const CarrerGuide = () => {
         </Dialog>
       </div>
       </div>
-    </section>
+    </MotionReveal>
   );
 };
 

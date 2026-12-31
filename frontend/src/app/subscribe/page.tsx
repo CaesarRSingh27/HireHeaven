@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import axios from "axios";
 import Cookies from "js-cookie";
 import toast from "react-hot-toast";
+import { ArrowUpRight, BriefcaseBusiness, GraduationCap, Layers, Megaphone, MoveUpRight } from "lucide-react";
 import useRazorpay from "@/components/scriptLoader";
 import { payment_service, useAppData } from "@/context/AppContext";
 import { workspaceApi, errorMessage } from "@/lib/workspace";
 import type { Job } from "@/type";
-import MotionCard from "@/components/motion-card";
+import TiltCard from "@/components/tilt-card";
 import MotionReveal from "@/components/motion-reveal";
 
 interface Plan {
@@ -21,14 +23,31 @@ interface Plan {
   role: string;
   features: string[];
 }
+
+const planStyles = {
+  career: { tone: "ink", icon: MoveUpRight },
+  recruiter: { tone: "mist", icon: BriefcaseBusiness },
+  featured: { tone: "brass", icon: Megaphone },
+  college: { tone: "sea-glass", icon: GraduationCap },
+} as const;
 export default function SubscriptionPage() {
+  return (
+    <Suspense fallback={<main className="workspace-page"><p role="status">Loading plans…</p></main>}>
+      <SubscriptionPlans />
+    </Suspense>
+  );
+}
+
+function SubscriptionPlans() {
+  const searchParams = useSearchParams();
   const { status: checkoutStatus, load: loadCheckout } = useRazorpay();
   const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ?? "";
   const testModeConfigured = razorpayKey.startsWith("rzp_test_");
   const { user, loading, setUser } = useAppData();
   const [plans, setPlans] = useState<Plan[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
-  const [job, setJob] = useState("");
+  const [selectedJob, setSelectedJob] = useState<string | null>(null);
+  const job = selectedJob ?? searchParams.get("job") ?? "";
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   useEffect(() => {
@@ -38,7 +57,6 @@ export default function SubscriptionPage() {
       .catch(() =>
         setError("Plans could not be loaded. Please refresh to try again."),
       );
-    setJob(new URLSearchParams(window.location.search).get("job") ?? "");
   }, []);
   useEffect(() => {
     if (user?.role === "recruiter")
@@ -70,7 +88,7 @@ export default function SubscriptionPage() {
         order_id: data.order.id,
         name: "HireHeaven",
         description: `${plan.name} · ${plan.days} days`,
-        theme: { color: "#2749e8" },
+        theme: { color: "#096052" },
         modal: { ondismiss: () => setBusy("") },
         handler: async (response: {
           razorpay_order_id: string;
@@ -108,22 +126,20 @@ export default function SubscriptionPage() {
     <main className="workspace-page plans-page">
       <MotionReveal className="workspace-heading">
         <div className="plans-intro-copy">
-          <span className="workspace-kicker">Tools for the stretch you’re in</span>
+          <span className="workspace-kicker">Membership</span>
           <h1>
-            Find your pace.
+            Find your pace.{" "}
             <br />
             <em className="page-title-highlight">Choose your plan.</em>
           </h1>
-          <p>Start with the basics. Add a little help when you know what would make the next step easier.</p>
+          <p>Search and apply for free, or choose tools for career planning, recruiting, and campus placements.</p>
           <Link href="/workspace">Open your workspace →</Link>
         </div>
-        <div className="plans-intro-art" aria-hidden="true">
-          <Image src="/violettee-anime.webp" alt="" width={480} height={640} priority />
-          <div className="plans-intro-note">
-            <span>A NOTE FOR YOUR NEXT MOVE</span>
-            Pick the support that fits the work in front of you.
-          </div>
-        </div>
+        <figure className="plans-intro-art layered-artwork">
+          <div className="plans-art-panel" aria-hidden="true" />
+          <Image src="/mira-career-adviser.webp" alt="" width={316} height={760} />
+          <figcaption><strong>Mira</strong><span>Career adviser</span></figcaption>
+        </figure>
       </MotionReveal>
       {error && <p role="alert">{error}</p>}
       {user && !testModeConfigured && (
@@ -140,81 +156,92 @@ export default function SubscriptionPage() {
           </button>
         </div>
       )}
-      <div className="workspace-pricing">
-        <MotionCard as="section" className="workspace-card" delay={0}>
-          <span className="workspace-kicker">For everyone starting out</span>
-          <h2>Free</h2>
-          <strong className="workspace-price">₹0</strong>
-          <p>
-            Job search, applications, saved jobs, in-app alerts, and a public
-            portfolio.
-          </p>
-          <ul>
-            <li>Five job comparisons per calendar month</li>
-            <li>Three interview questions with feedback per calendar month</li>
-            <li>Basic recruiter pipeline and notes</li>
-          </ul>
-          <Link href={user ? "/workspace" : "/register"}>Get started →</Link>
-        </MotionCard>
-        {plans.map((plan, index) => (
-          <MotionCard as="section" className="workspace-card" key={plan.id} delay={(index + 1) * 90}>
-            <span className="workspace-kicker">
-              {plan.role === "jobseeker"
-                ? "For your next move"
-                : plan.id === "college"
-                  ? "For placement teams"
-                  : "For hiring teams"}
-            </span>
-            <h2>{plan.name}</h2>
-            <strong className="workspace-price">
-              ₹{plan.price.toLocaleString("en-IN")}
-            </strong>
-            <p>{plan.days} days · one-time purchase</p>
+      <div className="flash-deck plan-deck">
+        <TiltCard index={0} tone="linen">
+          <div className="flash-card-face plan-flash-card">
+            <Layers className="flash-card-icon plan-icon" size={24} strokeWidth={1.5} aria-hidden="true" />
+            <span className="workspace-kicker">For everyone starting out</span>
+            <h2>Free</h2>
+            <strong className="workspace-price">₹0</strong>
+            <p>
+              Job search, applications, saved jobs, in-app alerts, and a public
+              portfolio.
+            </p>
             <ul>
-              {plan.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
+              <li>Five job comparisons per calendar month</li>
+              <li>Three interview questions with feedback per calendar month</li>
+              <li>Basic recruiter pipeline and notes</li>
             </ul>
-            {plan.id === "featured" && user?.role === "recruiter" && (
-              <label>
-                Job to promote
-                <select
-                  value={job}
-                  onChange={(event) => setJob(event.target.value)}
-                  required
-                >
-                  <option value="">Select an active job</option>
-                  {jobs.map((item) => (
-                    <option key={item.job_id} value={item.job_id}>
-                      {item.title}
-                    </option>
+            <Link className="plan-card-action" href={user ? "/workspace" : "/register"}>Get started <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          </div>
+        </TiltCard>
+        {plans.map((plan, index) => {
+          const { tone, icon: Icon } = planStyles[plan.id as keyof typeof planStyles] ?? planStyles.recruiter;
+          return (
+            <TiltCard key={plan.id} tone={tone} index={index + 1}>
+              <div className="flash-card-face plan-flash-card">
+                <Icon className="flash-card-icon plan-icon" size={24} strokeWidth={1.5} aria-hidden="true" />
+                <span className="workspace-kicker">
+                  {plan.role === "jobseeker"
+                    ? "For your next move"
+                    : plan.id === "college"
+                      ? "For placement teams"
+                      : "For hiring teams"}
+                </span>
+                <h2>{plan.name}</h2>
+                <strong className="workspace-price">
+                  ₹{plan.price.toLocaleString("en-IN")}
+                </strong>
+                <p>{plan.days} days · one-time purchase</p>
+                <ul>
+                  {plan.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
                   ))}
-                </select>
-              </label>
-            )}
-            {!user && !loading ? (
-              <Link href="/login">Sign in to choose this plan →</Link>
-            ) : (
-              <button
-                disabled={
-                  loading ||
-                  !!busy ||
-                  checkoutStatus !== "loaded" ||
-                  !testModeConfigured ||
-                  user?.role !== plan.role ||
-                  (plan.id === "featured" && !job)
-                }
-                onClick={() => void purchase(plan)}
-              >
-                {busy === plan.id
-                  ? "Opening checkout…"
-                  : user?.role !== plan.role
-                    ? `For ${plan.role === "jobseeker" ? "candidate" : "recruiter"} accounts`
-                    : `Choose ${plan.name}`}
-              </button>
-            )}
-          </MotionCard>
-        ))}
+                </ul>
+                {plan.id === "featured" && user?.role === "recruiter" && (
+                  <label>
+                    Job to promote
+                    <select
+                      value={job}
+                      onChange={(event) => setSelectedJob(event.target.value)}
+                      required
+                    >
+                      <option value="">Select an active job</option>
+                      {jobs.map((item) => (
+                        <option key={item.job_id} value={item.job_id}>
+                          {item.title}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                {!user && !loading ? (
+                  <Link className="plan-card-action" href="/login">Sign in to choose this plan <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                ) : (
+                  <button
+                    className="plan-card-action"
+                    type="button"
+                    disabled={
+                      loading ||
+                      !!busy ||
+                      checkoutStatus !== "loaded" ||
+                      !testModeConfigured ||
+                      user?.role !== plan.role ||
+                      (plan.id === "featured" && !job)
+                    }
+                    onClick={() => void purchase(plan)}
+                  >
+                    {busy === plan.id
+                      ? "Opening checkout…"
+                      : user?.role !== plan.role
+                        ? `For ${plan.role === "jobseeker" ? "candidate" : "recruiter"} accounts`
+                        : `Choose ${plan.name}`}
+                  </button>
+                )}
+              </div>
+            </TiltCard>
+          );
+        })}
       </div>
       <p className="workspace-plan-status">
         Plans activate after payment verification. Purchases do not renew

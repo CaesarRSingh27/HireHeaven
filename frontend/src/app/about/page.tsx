@@ -1,59 +1,56 @@
-import { ArrowRight, BriefcaseBusiness, Compass, FileCheck2, HeartHandshake, Search, Sparkles, Target, UsersRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileCheck2, HeartHandshake, Search, Target, Compass, UsersRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { Button } from "@/components/ui/button";
-import MotionCard from "@/components/motion-card";
 import MotionReveal from "@/components/motion-reveal";
+import TiltCard from "@/components/tilt-card";
 
 const values = [
   {
     icon: HeartHandshake,
     title: "People, before profiles",
     description: "Every search starts with a person, a goal, and a story worth noticing.",
-    tone: "about-value-lilac",
+    tone: "linen",
   },
   {
     icon: Target,
     title: "The right fit matters",
     description: "Find roles and teams that align with your strengths and the way you want to grow.",
-    tone: "about-value-peach",
+    tone: "ink",
   },
   {
     icon: Compass,
     title: "Progress, your way",
     description: "Take a useful next step with tools that make room for your own pace and ambition.",
-    tone: "about-value-mint",
+    tone: "sea-glass",
   },
-];
+] as const;
 
 const journey = [
-  { icon: Search, title: "Find your kind of work.", text: "Explore openings by role and discover teams where your strengths can shine.", action: "Explore roles", href: "/jobs" },
-  { icon: FileCheck2, title: "Tell your story well.", text: "Build a profile and resume that make your experience easy to see.", action: "Create a profile", href: "/register" },
-  { icon: UsersRound, title: "Make a real connection.", text: "Bring people and teams closer, then plan the next step with confidence.", action: "Get career guidance", href: "/#career-guidance" },
-];
+  { icon: Search, title: "Find your kind of work.", text: "Explore openings by role and discover teams where your strengths can shine.", action: "Explore roles", href: "/jobs", tone: "mist" },
+  { icon: FileCheck2, title: "Tell your story well.", text: "Build a profile and resume that make your experience easy to see.", action: "Create a profile", href: "/register", tone: "brass" },
+  { icon: UsersRound, title: "Make a real connection.", text: "Bring people and teams closer, then plan the next step with confidence.", action: "Get career guidance", href: "/#career-guidance", tone: "sea-glass" },
+] as const;
 
 const About = () => (
   <main className="about-page">
     <section className="about-hero">
-      <div className="about-hero-copy">
-        <span className="about-eyebrow"><Sparkles size={15} /> Why HireHeaven exists</span>
-        <h1>People aren’t keywords. A good match takes <em className="page-title-highlight">more care.</em></h1>
+      <MotionReveal className="about-hero-copy">
+        <span className="about-eyebrow">About HireHeaven</span>
+        <h1>Good work starts with <em className="page-title-highlight">a better match.</em></h1>
         <p>
-          A search for work has a life around it. HireHeaven is built to make room for both.
+          We help people find work they can grow into and help teams see the experience behind each application.
         </p>
         <div className="about-hero-actions">
-          <Link href="/jobs">
-            <Button size="lg" className="gap-2">Explore Opportunities <ArrowRight size={18} /></Button>
-          </Link>
-          <span className="about-hand-note">Your next chapter starts here</span>
+          <Button asChild size="lg"><Link href="/jobs">Explore jobs <ArrowRight size={18} /></Link></Button>
         </div>
-      </div>
+      </MotionReveal>
 
-      <div className="about-visual-wrap">
+      <MotionReveal className="about-visual-wrap layered-artwork">
         <div className="about-photo-frame">
           <Image
-            src="/about.jpg"
+            src="/about-workspace.webp"
             fill
             priority
             sizes="(max-width: 900px) 100vw, 48vw"
@@ -67,81 +64,70 @@ const About = () => (
             className="about-character-guide"
             alt="Trissy presenting the next career step"
           />
-          <span className="about-character-note">Your story, beautifully told</span>
-          <div className="about-photo-label">
-            <span className="about-photo-icon"><BriefcaseBusiness size={18} /></span>
-            <span><strong>Make Room For What’s Next</strong><small>People, purpose, possibility.</small></span>
-          </div>
         </div>
-        <div className="about-stamp" aria-hidden="true">Made For<br />Your Next Move</div>
-      </div>
+      </MotionReveal>
     </section>
 
-    <section className="about-story" aria-labelledby="about-story-title">
+    <MotionReveal as="section" className="about-story" aria-labelledby="about-story-title">
       <div className="about-story-heading">
-        <span className="about-eyebrow"><span className="about-eyebrow-dot" /> Our Mission</span>
-        <h2 id="about-story-title">A wider view.<br /><span>A better next turn.</span></h2>
-        <div className="about-story-aside">
-          <p>Better tools. More human connections. Room to grow.</p>
-          <Image src="/genshin-anime.webp" width={200} height={225} alt="Genshin welcoming visitors toward new possibilities" />
-        </div>
+        <span className="about-eyebrow">Our mission</span>
+        <h2 id="about-story-title">Make hiring <em>more human.</em></h2>
       </div>
       <div className="about-story-copy">
         <p className="about-story-lead">
-          Finding work—or finding someone good—takes more than another list of keywords.
+          Candidates deserve to know what they’re applying for. Recruiters need enough context to see what someone can bring to a team.
         </p>
         <p>
-          We bring roles, practical career tools, and real people into one place. Start with what you know, stay curious about what might fit, and make the next move on your terms.
+          We bring clear listings, profiles, and career tools into one place so both sides can make better decisions.
         </p>
       </div>
-    </section>
+    </MotionReveal>
 
     <section className="about-journey" aria-labelledby="about-journey-title">
       <MotionReveal className="about-section-heading">
-          <span className="about-eyebrow"><Compass size={15} /> The HireHeaven Experience</span>
-          <h2 id="about-journey-title">A few useful turns to <em>what’s next.</em></h2>
-          <p>Explore, tell your story, and make a move that feels like your own.</p>
+        <h2 id="about-journey-title">How HireHeaven <em className="page-title-highlight">helps.</em></h2>
       </MotionReveal>
-      <div className="about-journey-grid">
-          {journey.map(({ icon: Icon, title, text, action, href }, index) => (
-          <MotionCard className="about-journey-card" key={title} delay={index * 90}>
-            <div className="about-journey-top"><Icon size={21} /></div>
-              <div className="about-journey-copy"><span className="about-journey-kicker">{["DISCOVER", "SHOW YOUR VALUE", "MOVE FORWARD"][index]}</span><h3>{title}</h3><p>{text}</p></div>
-              <Link className="about-journey-action" href={href}>{action}<ArrowRight size={15} /></Link>
-          </MotionCard>
+      <div className="flash-deck about-flash-deck">
+        {journey.map(({ icon: Icon, title, text, action, href, tone }, index) => (
+          <TiltCard tone={tone} key={title} index={index}>
+            <Link className="flash-card-face about-flash-card" href={href}>
+              <Icon className="flash-card-icon" size={32} strokeWidth={1.4} aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <span className="flash-card-action">{action}<ArrowUpRight size={18} aria-hidden="true" /></span>
+            </Link>
+          </TiltCard>
         ))}
       </div>
     </section>
 
     <section className="about-values" aria-labelledby="about-values-title">
       <MotionReveal className="about-section-heading">
-        <span className="about-eyebrow"><HeartHandshake size={15} /> What We Believe</span>
-        <h2 id="about-values-title">Built for people.<br /><em>Built for possibility.</em></h2>
-        <p>Good work begins with people. These are the principles behind every connection we make.</p>
+        <h2 id="about-values-title">What we <em className="page-title-highlight">believe.</em></h2>
       </MotionReveal>
-      <div className="about-values-grid">
-        {values.map(({ icon: Icon, title, description, tone }) => (
-          <MotionCard className={`about-value-card ${tone}`} key={title} delay={values.findIndex((item) => item.title === title) * 90}>
-            <div className="about-value-topline"><Icon size={21} /></div>
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </MotionCard>
+      <div className="flash-deck about-flash-deck">
+        {values.map(({ icon: Icon, title, description, tone }, index) => (
+          <TiltCard tone={tone} key={title} index={index}>
+            <div className="flash-card-face about-flash-card about-flash-value">
+              <Icon className="flash-card-icon" size={32} strokeWidth={1.4} aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+          </TiltCard>
         ))}
       </div>
     </section>
 
-    <section className="about-cta">
+    <MotionReveal as="section" className="about-cta">
       <div className="about-cta-orbit" aria-hidden="true" />
       <div className="about-cta-copy">
-        <span className="about-eyebrow"><Sparkles size={15} /> Your Next Chapter</span>
-        <h2>Ready for a better next step?</h2>
-        <p>Find a role that fits, show what you can do, and start a chapter that feels like yours.</p>
+        <h2>Find your next role.</h2>
       </div>
       <div className="about-cta-character"><Image src="/trissy-anime.webp" width={230} height={345} alt="Trissy presenting the next career opportunity" /></div>
-      <Link href="/jobs" className="about-cta-link">
-        <Button variant="outline" size="lg" className="gap-2">Find A Job <ArrowRight size={18} /></Button>
-      </Link>
-    </section>
+      <Button asChild variant="outline" size="lg" className="about-cta-link">
+        <Link href="/jobs">Browse openings <ArrowRight size={18} /></Link>
+      </Button>
+    </MotionReveal>
   </main>
 );
 

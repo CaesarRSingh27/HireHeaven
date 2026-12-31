@@ -5,7 +5,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 import {
-  ArrowUpRight,
   BriefcaseBusiness,
   Building2,
   Mail,
@@ -45,7 +44,7 @@ const NavBar = () => {
         <Link href="/" className="site-brand" aria-label="HireHeaven home" onClick={closeMenu}>
           <Image className="site-brand-mark" src="/hireheaven-mark.svg" width={40} height={40} alt="" priority />
           <span className="site-brand-copy">
-            <span className="site-brand-wordmark"><span className="brand-initial">H</span>ire<span className="brand-initial">H</span>eaven</span>
+            <span className="hh-brand-wordmark site-brand-wordmark"><span className="hh-brand-initial">H</span>ire<span className="hh-brand-initial">H</span>eaven</span>
             <span className="site-brand-tagline">GOOD PEOPLE. GOOD WORK.</span>
           </span>
         </Link>
@@ -111,7 +110,7 @@ const NavBar = () => {
             <>
               <Link href="/login" className="nav-sign-in">Sign in</Link>
               <Link href="/register" className="nav-join-link">
-                <Button className="nav-join-button">Create account <ArrowUpRight size={16} /></Button>
+                <Button className="nav-join-button">Create account</Button>
               </Link>
             </>
           ))}

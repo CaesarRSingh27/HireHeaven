@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import MotionReveal from "@/components/motion-reveal";
 
 const locations: string[] = [
   "Delhi",
@@ -102,7 +103,7 @@ const JobsPage = () => {
     <main className="jobs-page min-h-screen bg-secondary/30">
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Header Section */}
-        <div className="mb-8">
+        <MotionReveal className="mb-8">
           <div className="flex items-center justify-between flex-wrap gap-4 mb-4">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold mb-2">
@@ -155,21 +156,21 @@ const JobsPage = () => {
             </div>
           )}
 
-          <section className="jobs-character-guide" aria-label="Violettee's job search tip">
+          <MotionReveal as="section" className="jobs-character-guide" aria-label="Violette's job search tip">
             <div className="jobs-character-art">
-              <Image src="/violettee-anime.webp" alt="Violettee pointing toward the job search" fill sizes="(max-width: 760px) 38vw, 220px" />
+              <Image src="/violettee-anime.webp" alt="Violette pointing toward the job search" fill sizes="(max-width: 760px) 38vw, 220px" />
             </div>
             <div className="jobs-character-copy">
               <span className="about-eyebrow"><Search size={14} /> Your Next Move</span>
-              <h2>Violettee has a point.</h2>
+              <h2>Violette <em>has a point.</em></h2>
               <p>Tell her what kind of role you’re looking for. A few filters can bring the right opportunities into focus.</p>
               <button className="jobs-guide-link" type="button" onClick={clickEvent}>Explore job filters <Filter size={15} /></button>
             </div>
             <span className="jobs-guide-spark jobs-guide-spark-one" aria-hidden="true">✦</span>
             <span className="jobs-guide-spark jobs-guide-spark-two" aria-hidden="true">✧</span>
-          </section>
+          </MotionReveal>
 
-          <section className="workspace-card mb-6"><div className="workspace-links"><button type="button" onClick={() => setExtra({ ...extra, experience: "0", job_type: "" })}>Freshers welcome</button><button type="button" onClick={() => setExtra({ ...extra, job_type: "Internship", salary_period: "monthly" })}>Paid internships</button><button type="button" onClick={() => setExtra({ ...extra, work_location: "Remote" })}>Remote work</button><a href="/workspace">Saved jobs & alerts →</a></div></section>
+          <MotionReveal as="section" className="workspace-card mb-6"><div className="workspace-links"><button type="button" onClick={() => setExtra({ ...extra, experience: "0", job_type: "" })}>Freshers welcome</button><button type="button" onClick={() => setExtra({ ...extra, job_type: "Internship", salary_period: "monthly" })}>Paid internships</button><button type="button" onClick={() => setExtra({ ...extra, work_location: "Remote" })}>Remote work</button><a href="/workspace">Saved jobs & alerts →</a></div></MotionReveal>
           {error && <p role="alert">{error}<button onClick={() => void fetchJobs()}>Retry</button></p>}
           {loading ? (
             <Loading />
@@ -195,9 +196,9 @@ const JobsPage = () => {
             </>
           )}
 
-        </div>
+        </MotionReveal>
 
-        <div className="workspace-pagination"><Button variant="outline" disabled={page === 1 || loading} onClick={() => setPage(page - 1)}>Previous</Button><span>Page {page}</span><Button variant="outline" disabled={!hasMore || loading} onClick={() => setPage(page + 1)}>Next</Button></div>
+        <MotionReveal className="workspace-pagination"><Button variant="outline" disabled={page === 1 || loading} onClick={() => setPage(page - 1)}>Previous</Button><span>Page {page}</span><Button variant="outline" disabled={!hasMore || loading} onClick={() => setPage(page + 1)}>Next</Button></MotionReveal>
         <Dialog>
           <DialogTrigger asChild>
             <Button ref={ref} className="hidden"></Button>

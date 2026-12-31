@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { Clock3, Mail, MapPin, MessageCircle, Phone, Send, Sparkles } from "lucide-react";
 import Image from "next/image";
+import MotionReveal from "@/components/motion-reveal";
 
 const emailAddress = "caesarkrish@gmail.com";
 const whatsappNumber = "917376433661";
@@ -25,14 +26,14 @@ export default function ContactPage() {
 
   return (
     <main className="contact-page">
-      <section className="contact-heading">
+      <MotionReveal as="section" className="contact-heading">
         <span className="about-eyebrow"><Sparkles size={15} /> A note goes to a real person</span>
         <h1>Tell us what’s on <em className="page-title-highlight">your mind.</em></h1>
         <p>Something confusing, an idea to share, or a question about your next move? Write a note. We’ll pick it up from there.</p>
         <span className="contact-heading-rule" aria-hidden="true" />
-      </section>
+      </MotionReveal>
 
-      <section className="contact-layout" aria-label="Contact information and message form">
+      <MotionReveal as="section" className="contact-layout" aria-label="Contact information and message form">
         <aside className="contact-details-card">
           <div className="contact-card-heading">
             <span className="contact-icon contact-icon-peach"><MessageCircle size={20} /></span>
@@ -87,7 +88,7 @@ export default function ContactPage() {
           {notice && <p className="contact-notice" role="status">{notice}</p>}
           <small className="contact-form-footnote">Your message opens in WhatsApp addressed to +91 7376433661. Press Send in WhatsApp to deliver it.</small>
         </form>
-      </section>
+      </MotionReveal>
     </main>
   );
 }

@@ -27,6 +27,9 @@ import {
 import axios from "axios";
 import { ResumeAnalysisResponse } from "@/type";
 import { utils_service } from "@/context/AppContext";
+import { errorMessage } from "@/lib/errors";
+import MotionReveal from "@/components/motion-reveal";
+import FreehandUnderline from "@/components/freehand-underline";
 import toast from "react-hot-toast";
 
 const ResumeAnalyzer = () => {
@@ -77,9 +80,8 @@ const ResumeAnalyzer = () => {
       );
       setResponse(data);
       toast.success("Resume analyzed successfully!");
-    } catch (error: any) {
-      toast.error(error.response?.data?.message || "Failed to analyze resume");
-      console.log(error);
+    } catch (error) {
+      toast.error(errorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -115,12 +117,12 @@ const ResumeAnalyzer = () => {
   };
 
   return (
-    <section className="max-w-7xl mx-auto px-4 py-16 tool-section resume-section">
+    <MotionReveal as="section" className="max-w-7xl mx-auto px-4 py-16 tool-section resume-section">
       <div className="resume-feature-shell">
         <div className="resume-feature-copy">
           <div className="feature-overline resume-overline">THE RESUME STUDIO</div>
           <h2 className="feature-display-title">
-            Make your experience <em>stand out.</em>
+            Make your experience <em><FreehandUnderline>stand out.</FreehandUnderline></em>
           </h2>
           <p className="feature-lede">
             Give your resume a clear, confident first impression. Get an ATS
@@ -362,41 +364,46 @@ ${getPriorityColor(suggestion.priority)}`}
           </DialogContent>
         </Dialog>
       </div>
-        <div className="resume-preview-stage" aria-hidden="true">
-          <div className="resume-preview-orbit resume-preview-orbit-one" />
-          <div className="resume-preview-orbit resume-preview-orbit-two" />
-          <div className="resume-paper-card">
-            <div className="resume-paper-top"><span /><span /><span /></div>
-            <div className="resume-paper-heading">
-              <div className="resume-paper-avatar">M</div>
-              <div><b>SAMPLE RESUME</b><span>Experience, made clear</span></div>
+        <div className="resume-artwork layered-artwork" aria-hidden="true">
+          <div className="resume-preview-stage">
+            <Image
+              src="/resume-cut-paper-frame.webp"
+              alt=""
+              fill
+              sizes="(max-width: 760px) 100vw, 45vw"
+              className="resume-cut-paper-backdrop"
+            />
+            <div className="resume-paper-card">
+              <div className="resume-paper-top"><span /><span /><span /></div>
+              <div className="resume-paper-heading">
+                <div className="resume-paper-avatar">M</div>
+                <div><b>SAMPLE RESUME</b><span>Experience, made clear</span></div>
+              </div>
+              <div className="resume-paper-rule" />
+              <div className="resume-paper-label">PROFESSIONAL SUMMARY</div>
+              <div className="resume-paper-line resume-paper-line-long" />
+              <div className="resume-paper-line" />
+              <div className="resume-paper-label resume-paper-label-spaced">EXPERIENCE</div>
+              <div className="resume-paper-job"><i /><span><b>Product Designer</b><small>Impact, clarity, and craft</small></span></div>
+              <div className="resume-paper-line resume-paper-line-long" />
+              <div className="resume-paper-line resume-paper-line-medium" />
+              <div className="resume-paper-skill-row"><span>Research</span><span>Strategy</span><span>Design</span></div>
             </div>
-            <div className="resume-paper-rule" />
-            <div className="resume-paper-label">PROFESSIONAL SUMMARY</div>
-            <div className="resume-paper-line resume-paper-line-long" />
-            <div className="resume-paper-line" />
-            <div className="resume-paper-label resume-paper-label-spaced">EXPERIENCE</div>
-            <div className="resume-paper-job"><i /><span><b>Product Designer</b><small>Impact, clarity, and craft</small></span></div>
-            <div className="resume-paper-line resume-paper-line-long" />
-            <div className="resume-paper-line resume-paper-line-medium" />
-            <div className="resume-paper-skill-row"><span>Research</span><span>Strategy</span><span>Design</span></div>
+            <div className="resume-score-card">
+              <div className="resume-score-icon"><TrendingUp size={17} /></div>
+              <div className="resume-score-copy"><span>SAMPLE ATS MATCH</span><b>86<span>/100</span></b></div>
+              <div className="resume-score-track"><i /></div>
+              <small><CheckCircle2 size={13} /> Example score preview</small>
+            </div>
+            <div className="resume-guide-note">
+              <span className="resume-guide-avatar"><Image src="/chinatsu-character.webp" alt="" fill sizes="44px" /></span>
+              <span><b>Chinatsu’s tip</b><small>Check your résumé before applying.</small></span>
+              <Sparkles size={17} />
+            </div>
           </div>
-          <div className="resume-score-card">
-            <div className="resume-score-icon"><TrendingUp size={17} /></div>
-            <div className="resume-score-copy"><span>SAMPLE ATS MATCH</span><b>86<span>/100</span></b></div>
-            <div className="resume-score-track"><i /></div>
-            <small><CheckCircle2 size={13} /> Example score preview</small>
-          </div>
-          <div className="resume-guide-note">
-            <span className="resume-guide-avatar"><Image src="/mikasa-guide.png" alt="" fill sizes="44px" /></span>
-            <span><b>Mikasa’s note</b><small>Your story deserves to be seen.</small></span>
-            <Sparkles size={17} />
-          </div>
-          <span className="resume-sparkle resume-sparkle-one">✦</span>
-          <span className="resume-sparkle resume-sparkle-two">✦</span>
         </div>
       </div>
-    </section>
+    </MotionReveal>
   );
 };
 

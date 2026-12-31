@@ -7,6 +7,7 @@ import { errorMessage, workspaceApi, type Overview } from "@/lib/workspace";
 import CandidateWorkspace from "@/components/candidate-workspace";
 import HiringWorkspace from "@/components/hiring-workspace";
 import CampusWorkspace from "@/components/campus-workspace";
+import MotionReveal from "@/components/motion-reveal";
 
 export default function WorkspacePage() {
   const { user, loading } = useAppData();
@@ -26,7 +27,7 @@ export default function WorkspacePage() {
   }, [user?.user_id]);
   return (
     <main className="workspace-page dashboard-page">
-      <header className="workspace-heading">
+      <MotionReveal as="header" className="workspace-heading">
         <span className="workspace-kicker">YOUR NEXT CHAPTER</span>
         <h1>
           Here’s where you are. <em className="page-title-highlight">What’s next?</em>
@@ -42,18 +43,18 @@ export default function WorkspacePage() {
           <Link href="/account">Manage profile →</Link>
           <Link href="/subscribe">Plans →</Link>
         </div>
-      </header>
+      </MotionReveal>
       {loading ? (
         <p role="status">Loading your account…</p>
       ) : !user ? (
-        <section className="workspace-card">
+        <MotionReveal as="section" className="workspace-card">
           <h2>Your workspace is waiting.</h2>
           <p>Sign in to save roles, practise interviews, or manage hiring.</p>
           <Link href="/login">Sign in →</Link>
-        </section>
+        </MotionReveal>
       ) : (
         <>
-          <div
+          <MotionReveal
             className="workspace-tabs"
             role="tablist"
             aria-label="Workspace sections"
@@ -73,12 +74,12 @@ export default function WorkspacePage() {
               Campus placements
             </button>
             <button onClick={() => void load()}>Refresh</button>
-          </div>
+          </MotionReveal>
           {error && (
-            <section className="workspace-card">
+            <MotionReveal as="section" className="workspace-card">
               <p role="alert">{error}</p>
               <button onClick={() => void load()}>Retry</button>
-            </section>
+            </MotionReveal>
           )}
           {data && (
             <>
