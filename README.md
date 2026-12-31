@@ -4,9 +4,9 @@ HireHeaven brings job discovery, candidate profiles, recruiter tools, resume fee
 
 Built with Next.js 16, React 19, Tailwind CSS 4, five Node/Express TypeScript services, Postgres (Neon), Redis, Kafka, and an nginx gateway.
 
-## Live demo
+## Deployment
 
-The temporary Azure demo is available at [hireheaven.centralindia.cloudapp.azure.com](https://hireheaven.centralindia.cloudapp.azure.com/). It runs in Central India with a separate demo database and Razorpay test mode. The VM is scheduled to deallocate on December 14, 2026 at 6:56 PM IST. Deployment credentials are kept outside this repository.
+The Azure deployment hostname is [hireheaven.centralindia.cloudapp.azure.com](https://hireheaven.centralindia.cloudapp.azure.com/). Availability depends on the current Azure VM and service state. The deployment uses the nginx gateway, a separate database, and Razorpay test mode. Keep Azure and service credentials outside this repository.
 
 ## Career and hiring tools
 
@@ -56,17 +56,11 @@ An initial administrator can be provisioned by setting `ADMIN_EMAIL`, `ADMIN_NAM
 
 The contact page uses **caesarkrish@gmail.com** and **+91 7376433661** for WhatsApp. Submitting the form opens WhatsApp with the visitor's name, email, and message filled in. The visitor must press **Send in WhatsApp** to deliver it.
 
-### Design and assets
+### Design system and motion
 
-The interface supports light and dark themes, responsive layouts, custom typography, and illustrated character accents. The three journey cards on the About page use text and icons. The HireHeaven emblem is stored in `frontend/public/hireheaven-mark.svg` and is also used as the browser icon.
+HireHeaven uses a fixed moss-and-gold palette with dark mode as the default. The palette stays consistent across refreshes. The translucent opening wipe advances through its own set of accent colors without recoloring the site. The shared design system provides responsive layouts, editorial italic headings, freehand underline animation, tilted career and plan cards, and page transitions. Motion is disabled or simplified for visitors who request reduced motion.
 
-### UI roadmap
-
-1. **Shared design system.** Define theme tokens for color, typography, spacing, and elevation. Reuse page headers, cards, status badges, and form fields across both themes.
-2. **Find a Job redesign.** Put employer, location, pay, and deadline in a consistent order. Keep active filters visible and give mobile users a filter sheet with a clear **Show results** action.
-3. **Workspace layouts.** Use a sidebar on desktop and compact tabs on mobile. Bring upcoming interviews and recent updates forward for candidates. Give recruiters board and table views with consistent stage colors.
-4. **Typography and motion.** Keep handwritten accents on selected marketing headings. Add a pause control to the company logo orbit and provide static layouts when visitors prefer reduced motion.
-5. **Loading, empty, and error states.** Add skeletons that match the page layout, actionable empty states, and inline validation and retry controls.
+The homepage includes a moving company-mark orbit, career guidance and resume tools, and character artwork. About, plans, contact, workspace, jobs, and admin pages use the same typography and surface tokens while keeping their own layouts. The HireHeaven emblem is stored in `frontend/public/hireheaven-mark.svg` and is also used as the browser icon.
 
 ## Architecture
 
@@ -106,11 +100,22 @@ open http://localhost            # on Linux, use xdg-open instead
 Start order is enforced by healthchecks: `kafka, redis, utils -> auth -> job -> user, payment -> nginx`
 (auth creates `users`, job creates `jobs/applications`, which the other services read).
 
-## Local development (no Docker for the app)
+## Frontend local development
 
-1. Start infra only: `docker compose up -d kafka redis` (add `ports: ["9092:9092"]` to kafka if you run services on the host and set `KAFKA_ADVERTISED_LISTENERS` to `localhost:9092`).
-2. For each service: `cd services/<name> && cp .env.example .env && npm install && npm run dev`.
-3. Frontend: `cd frontend && cp .env.example .env.local` (uncomment the per-service URLs) `&& npm install && npm run dev`.
+For the simplest full-stack setup, start the Docker stack first. It runs the API services and exposes the nginx gateway on port 80.
+
+```powershell
+docker compose up -d --build
+docker compose ps                # wait until services are healthy
+if (!(Test-Path frontend/.env.local)) { Copy-Item frontend/.env.example frontend/.env.local }
+Set-Location frontend
+npm install
+npm run dev -- -p 3001
+```
+
+Open `http://localhost:3001`. The frontend example file points API requests at `http://localhost`, which routes them through nginx to the existing jobs, plans, and other service data. The local `.env.local` file is ignored by Git. For Docker production builds, the API base is empty so browser requests use the public site's same-origin `/api/*` routes.
+
+To run a service directly on the host, follow that service's `.env.example` and publish or configure its dependencies separately. The Docker Compose service ports are internal to the Compose network.
 
 ## Project structure
 
@@ -211,7 +216,7 @@ If your database predates this version run `db/migrations/001_openings_integer.s
 
 - All DB-backed services share one Postgres database and read each other's tables (a "distributed monolith"); splitting per service would need APIs or events between them.
 - The JWT lives in a JS-readable cookie (no logout revocation, 15 day expiry). An httpOnly cookie + refresh tokens would be stronger.
-- No email verification, admin role, or company edit endpoint. SMTP delivery depends on configured credentials. Gemini tools require an available model and quota.
+- Company profile editing is not exposed as a full recruiter workflow yet. SMTP delivery depends on configured credentials. Gemini tools require an available model and quota.
 - Kafka and Redis are single-node containers (fine for a small deployment, not highly available).
 
 ## Reference guides
